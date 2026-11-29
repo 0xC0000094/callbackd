@@ -1,0 +1,207 @@
+{
+  "id": "d3-deep-high-risk",
+  "title": "Deep Research: a high-risk posting",
+  "input": {
+    "text": "Title: International Wealth Consultant - 100% Remote\nCompany: Halvex Capital Partners International LLC\n\n\ud83c\udf1f EARN UNLIMITED INCOME FROM HOME! \ud83c\udf1f\n\nWe are a fast-growing Fortune 500 marketing company looking for highly\nmotivated individuals to join our elite team of wealth consultants.\nNo experience required - we'll train you!\n\nResponsibilities:\n- Be your own boss\n- Work from anywhere in the world\n- Help others achieve financial freedom\n- Connect with our exclusive network\n- Various administrative duties\n- Other tasks as assigned\n\nRequirements:\n- Must be 18+\n- Computer with internet\n- Positive attitude, strong work ethic, self-motivated\n- 5+ years of Python, blockchain, and quantum computing experience preferred\n- MBA from top university (or equivalent life experience)\n- Must complete unpaid 30-day trial period to prove dedication\n\nCompensation:\n- Competitive! Earn what you're worth!\n- $5,000-$50,000+ per week (commission only)\n- Equity opportunities for top performers\n- We don't believe in \"salaries\" - we believe in OUTCOMES\n\nBenefits:\n- Flexible schedule (must be available 24/7)\n- Remote (must occasionally travel to our office in Geneva)\n- Be part of something bigger\n\nTo apply: Send your resume, three letters of recommendation, a 500-word\nessay on why you deserve this opportunity, a video introduction, and a\n$99 application processing fee to ensure you're serious. Successful\ncandidates will complete our 5-stage interview process including a\ntake-home project where you'll generate $10K in sales for us to\ndemonstrate your skills.\n\nWe're an equal opportunity employer and look forward to building dreams\ntogether!\n\n#hustle #grindset #financialfreedom"
+  },
+  "result": {
+    "overall_verdict": "high_risk",
+    "summary": "A web search for the named company and its claimed Geneva office found no matching business, only similarly named, unrelated firms. The posting also asks applicants for a $99 fee, an unpaid 30-day trial and $10K in free sales. It pays commission only and is built from generic hype and contradictions (Fortune 500 claim, 'be your own boss' alongside 24/7 availability), which match common job-scam patterns.",
+    "mode": "deep_research",
+    "posting_title": "International Wealth Consultant - 100% Remote",
+    "posting_company": "Halvex Capital Partners International LLC",
+    "work_arrangement": "remote",
+    "work_arrangement_note": "Stated as 100% remote, but requires occasional travel to a Geneva office and 24/7 availability.",
+    "key_findings": [
+      {
+        "type": "negative",
+        "text": "Applicants must pay a $99 'application processing fee', which is money flowing to the employer and a classic scam marker."
+      },
+      {
+        "type": "negative",
+        "text": "A web search for the company name plus Geneva returned no matching firm, only similarly named, unrelated firms, so the 'Fortune 500' claim and the Geneva office could not be verified."
+      },
+      {
+        "type": "negative",
+        "text": "The take-home 'project' requires generating $10K in sales for the company, and the 30-day trial is unpaid. Together these amount to free labor."
+      },
+      {
+        "type": "negative",
+        "text": "Pay is commission only at an implausible $5,000-$50,000+ per week, with the line 'we don't believe in salaries'."
+      },
+      {
+        "type": "negative",
+        "text": "The skills list (Python, blockchain, quantum computing, MBA) has nothing to do with a sales or 'wealth consultant' role, and the same posting says 'no experience required'."
+      },
+      {
+        "type": "negative",
+        "text": "The text is generic hype with vague duties ('be your own boss', 'other tasks as assigned'), no real product, no apply link and no contact details."
+      }
+    ],
+    "categories": {
+      "company_legitimacy": {
+        "score": "red",
+        "verdict": "No evidence that the company exists, and the posting gives no domain or contact to verify.",
+        "evidence": "A search for the company name with Geneva found no match, only similarly named, unrelated firms. The posting contains no domain, so the WHOIS, Wayback and header tools were not run. The 'Fortune 500' claim does not fit an unfindable LLC with a Swiss office."
+      },
+      "size_claim_accuracy": {
+        "score": "red",
+        "verdict": "The 'Fortune 500' claim is contradicted by the company's absence from public sources.",
+        "evidence": "Search returned no funding, press, registry or headcount record for the company. A Fortune 500 firm would have a large public footprint."
+      },
+      "role_coherence": {
+        "score": "red",
+        "verdict": "The title says wealth consultant, but the duties are 'be your own boss', 'various administrative duties' and 'connect with our network', which is closer to MLM-style recruiting or sales.",
+        "evidence": "There are no regulated advisory duties or licences mentioned, and no real advisory work is described. Real wealth advisers typically need licensing."
+      },
+      "keyword_believability": {
+        "score": "red",
+        "verdict": "The skill requirements are incoherent for this role and level.",
+        "evidence": "'5+ years of Python, blockchain, and quantum computing experience preferred' and 'MBA from top university' sit alongside 'No experience required' and 'Computer with internet'."
+      },
+      "remote_claim_validity": {
+        "score": "red",
+        "verdict": "'100% remote' is contradicted by required travel to Geneva and 24/7 availability.",
+        "evidence": "Text: 'Remote (must occasionally travel to our office in Geneva)' and 'must be available 24/7'. Travel costs are not addressed."
+      },
+      "salary_realism": {
+        "score": "red",
+        "verdict": "The $5k-$50k+ weekly range is unrealistic and unsupported for an entry-level, no-experience role.",
+        "evidence": "The range spans a tenfold gap and is commission only, with no base. 'Competitive! Earn what you're worth!' gives no benchmark. Equity for top performers is vague."
+      },
+      "effort_asymmetry": {
+        "score": "red",
+        "verdict": "The application burden is far out of proportion to an entry-level commission role.",
+        "evidence": "Applicants must supply a resume, three recommendation letters, a 500-word essay, a video, a $99 fee, a 5-stage interview and a $10K sales project."
+      },
+      "compensation_red_flags": {
+        "score": "red",
+        "verdict": "Several compensation red flags appear together, including a fee paid by the applicant.",
+        "evidence": "Pay is commission only, the 30-day trial is unpaid, the applicant pays a $99 fee, and the take-home task is $10K in sales for the company."
+      },
+      "posting_specificity": {
+        "score": "red",
+        "verdict": "The posting reads as generic recruiting-scam boilerplate with no concrete duties, team, product or contact.",
+        "evidence": "Emoji headers, hashtags (#hustle #grindset), 'be part of something bigger' and 'other tasks as assigned'. The Wayback tool was not run because there is no URL."
+      }
+    },
+    "research_trail": [
+      {
+        "topic": "Company verification",
+        "summary": "Searched the company name with its claimed Geneva location. Results showed only similarly named, unrelated firms and no record of the company.",
+        "queries": [
+          "\"Halvex Capital Partners International\" Geneva"
+        ],
+        "sources": []
+      }
+    ],
+    "checks": [
+      {
+        "group": "Identity & authorship",
+        "signal": "WHOIS lookup",
+        "status": "skipped",
+        "detail": "The posting names no company domain, so none was looked up."
+      },
+      {
+        "group": "Identity & authorship",
+        "signal": "Registry match",
+        "status": "flag",
+        "detail": "The search returned no registry or filing for this company name, only similarly named, unrelated firms."
+      },
+      {
+        "group": "Identity & authorship",
+        "signal": "Recruiter graph",
+        "status": "skipped",
+        "detail": "The posting names no recruiter."
+      },
+      {
+        "group": "Identity & authorship",
+        "signal": "Copy novelty",
+        "status": "flag",
+        "detail": "The text is generic hype boilerplate, judged from the text alone; no repost search was run."
+      },
+      {
+        "group": "Posting provenance",
+        "signal": "Snapshot trace",
+        "status": "skipped",
+        "detail": "No URL was available to check."
+      },
+      {
+        "group": "Posting provenance",
+        "signal": "Repost diff",
+        "status": "inconclusive",
+        "detail": "No cross-board comparison was run."
+      },
+      {
+        "group": "Posting provenance",
+        "signal": "Community signal",
+        "status": "inconclusive",
+        "detail": "The search surfaced no applicant reports for this company."
+      },
+      {
+        "group": "Posting provenance",
+        "signal": "Server hints",
+        "status": "skipped",
+        "detail": "No URL was available to check."
+      },
+      {
+        "group": "Compensation reality",
+        "signal": "Comp percentile",
+        "status": "flag",
+        "detail": "$5k-$50k+ per week, commission only, for no-experience work is far outside any realistic benchmark."
+      },
+      {
+        "group": "Compensation reality",
+        "signal": "Equity sanity",
+        "status": "flag",
+        "detail": "Equity is offered to 'top performers' with no terms, at a company that could not be found."
+      },
+      {
+        "group": "Compensation reality",
+        "signal": "Scope ratio",
+        "status": "flag",
+        "detail": "Extensive application demands and unpaid work against an unfunded commission-only role."
+      },
+      {
+        "group": "Compensation reality",
+        "signal": "Process fees",
+        "status": "flag",
+        "detail": "A $99 'application processing fee' is required from applicants."
+      },
+      {
+        "group": "Company viability",
+        "signal": "Product surface",
+        "status": "flag",
+        "detail": "No product, site or service is named, and none surfaced in the search."
+      },
+      {
+        "group": "Company viability",
+        "signal": "Founder graph",
+        "status": "inconclusive",
+        "detail": "No founders are named and none surfaced in search."
+      },
+      {
+        "group": "Company viability",
+        "signal": "Funding ledger",
+        "status": "flag",
+        "detail": "The search found no funding or press coverage despite the Fortune 500 claim."
+      },
+      {
+        "group": "Company viability",
+        "signal": "Code activity",
+        "status": "inconclusive",
+        "detail": "Not applicable to a firm described as a marketing company, and no code was searched."
+      }
+    ],
+    "queries": [
+      "\"Halvex Capital Partners International\" Geneva"
+    ],
+    "sources": []
+  },
+  "made": {
+    "date": "2026-11-29",
+    "method": "a real run of the website's Deep Research prompts, with web search and the three lookups",
+    "simulated": [],
+    "model": "claude-sonnet-5-5, claude-haiku-5-5"
+  }
+}

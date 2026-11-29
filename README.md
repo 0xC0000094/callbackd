@@ -2,7 +2,7 @@
 
 Job posting legitimacy analyzer.
 
-Live: https://callbackd.vercel.app
+Live: https://callbackd.jamesventura.dev
 
 ## What it does
 
@@ -12,7 +12,9 @@ Paste a job posting URL or the raw text. Pick a mode. Get a scored report.
 
 **Quick Check.** LLM inference over the posting text. Returns a verdict, a work arrangement classification, four to seven key findings, and at-a-glance category scores. A few seconds.
 
-**Deep Research.** Same output as Quick Check plus an agentic tool-use loop. Alongside web search, the model calls real verification tools — domain registration records (RDAP/WHOIS), Internet Archive first-seen dates, and live HTTP headers — to check the posting's claims against ground truth. Adds per-category evidence, a research trail (the queries used and sources consulted), and a sixteen-point verification checklist grouped into identity, provenance, compensation, and viability, each marked clear, flag, or inconclusive. Around 100 seconds.
+**Deep Research.** Same output as Quick Check plus an agentic tool-use loop. Alongside web search, the model calls real verification tools — domain registration records (RDAP/WHOIS), Internet Archive first-seen dates, and live HTTP headers — to check the posting's claims against ground truth. Adds per-category evidence, a research trail (the queries used and sources consulted), and a sixteen-point verification checklist grouped into identity, provenance, compensation, and viability, each marked clear, flag, or inconclusive. The page estimates 30 to 60 seconds; the server allows up to 180 seconds.
+
+**Demo mode.** "Try an example" shows saved results from real runs on fictional postings: Quick Check, Deep Research, the prompt-injection check, the browser extension handoff, the URL input, and each work arrangement. No live analysis runs, and every example is labeled. Without `ANTHROPIC_API_KEY`, the site runs in demo mode only: the analysis endpoints make no model call and point to the examples.
 
 ## Rubric
 
@@ -28,7 +30,7 @@ Nine categories, scored green, yellow, or red.
 8. Compensation Red Flags
 9. Posting Specificity
 
-Each category includes a one sentence verdict and the specific evidence behind it. An overall verdict rolls up to Likely Legitimate, Needs Scrutiny, or High Risk.
+Each category includes a one sentence verdict and the specific evidence behind it. Deep Research shows them per category; Quick Check shows the scores only. An overall verdict rolls up to Likely Legitimate, Needs Scrutiny, or High Risk.
 
 ## Work arrangement
 
@@ -76,11 +78,15 @@ This is Phase 1.
 * Phase 2: resume comparison and interview prep.
 * Phase 3: verified applicant outcomes and community data.
 
-LinkedIn, Indeed, and Glassdoor URLs are not supported because those sites block scraping. Paste the posting text instead.
+LinkedIn, Indeed, Glassdoor, Job Bank, ZipRecruiter, and Monster URLs are not supported because those sites block scraping. Paste the posting text instead.
+
+## The callbackd skill
+
+Run the same check in your own Claude (claude.ai, Claude Code, or Cowork), with no API key: download `callbackd-skill.zip` from the [latest release](https://github.com/0xC0000094/callbackd/releases/latest), then follow the steps for your platform at https://callbackd.jamesventura.dev/skill.
 
 ## Browser extension
 
-A small Chrome / Edge / Brave / Firefox extension lives in [`extension/`](extension/). It reads the current tab's URL and visible job posting text, then opens callbackd.vercel.app with the data pre-filled. Useful for job board pages (LinkedIn, Indeed, Glassdoor) where direct scraping is blocked. Install instructions are in [`extension/README.md`](extension/README.md).
+A small Chrome / Edge / Brave / Firefox extension lives in [`extension/`](extension/). It reads the current tab's URL and visible job posting text, then opens callbackd.jamesventura.dev with the data pre-filled. Useful for job board pages (LinkedIn, Indeed, Glassdoor) where direct scraping is blocked. Install instructions are in [`extension/README.md`](extension/README.md).
 
 ## Documentation
 

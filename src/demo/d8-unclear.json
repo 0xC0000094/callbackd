@@ -1,0 +1,95 @@
+{
+  "id": "d8-unclear",
+  "title": "Work arrangement: unclear",
+  "input": {
+    "text": "Customer Success Associate \u2014 Pemberwick Software\n\nPemberwick Software makes scheduling tools for dental clinics. You will help new clinics\nset up their accounts and answer their questions by email and phone.\n\n- Onboard 10-15 new clinics a month\n- Answer support tickets within one business day\n- Write help-center articles for common questions\n\nRequirements: 1+ year in a customer-facing role, and clear written English.\nPay: $50,000 - $58,000 per year.\nApply at https://pemberwick.example/careers"
+  },
+  "result": {
+    "overall_verdict": "likely_legitimate",
+    "summary": "The posting is specific, internally consistent, and includes a clear salary range, realistic requirements, and a simple application path. The main limitation is that little company detail is provided (no size, location, or work arrangement) and the careers URL uses a placeholder-style domain, so the company can't be verified from the posting alone.",
+    "mode": "quick_check",
+    "posting_title": "Customer Success Associate",
+    "posting_company": "Pemberwick Software",
+    "work_arrangement": "unclear",
+    "work_arrangement_note": "The posting says the role involves email and phone support but does not state whether it is remote, hybrid, or on-site, or where it is located.",
+    "key_findings": [
+      {
+        "type": "positive",
+        "text": "Pay is stated as a specific range of $50,000 - $58,000 per year, which is realistic for an entry-level customer success role."
+      },
+      {
+        "type": "positive",
+        "text": "Responsibilities are concrete and measurable: onboard 10-15 new clinics a month, answer tickets within one business day, and write help-center articles."
+      },
+      {
+        "type": "positive",
+        "text": "The title matches the duties, and the requirement of '1+ year in a customer-facing role, and clear written English' fits an associate-level position."
+      },
+      {
+        "type": "positive",
+        "text": "The company is described with a clear product niche ('scheduling tools for dental clinics') and the application goes through a careers page rather than an informal channel."
+      },
+      {
+        "type": "negative",
+        "text": "No work arrangement or location is stated, so remote versus on-site expectations and hidden restrictions cannot be assessed."
+      },
+      {
+        "type": "negative",
+        "text": "The application link points to 'pemberwick.example', a placeholder-style domain, and the posting gives no company size, location, or other verifiable details."
+      }
+    ],
+    "categories": {
+      "company_legitimacy": {
+        "score": "yellow",
+        "verdict": "The company has a plausible, specific product niche but offers few verifiable details.",
+        "evidence": "Described as making 'scheduling tools for dental clinics'; the apply link is 'https://pemberwick.example/careers', a placeholder-style domain, and there is no address, size, or founding information."
+      },
+      "size_claim_accuracy": {
+        "score": "green",
+        "verdict": "No size claims are made, and the workload implied is consistent with a small-to-mid software company.",
+        "evidence": "No headcount or growth claims; onboarding 10-15 clinics a month is a modest, believable volume."
+      },
+      "role_coherence": {
+        "score": "green",
+        "verdict": "The title and duties align well for a customer success associate.",
+        "evidence": "Title 'Customer Success Associate' matches onboarding clinics, answering support tickets, and writing help-center articles."
+      },
+      "keyword_believability": {
+        "score": "green",
+        "verdict": "Requirements are minimal and appropriate to an entry-level role.",
+        "evidence": "Requires '1+ year in a customer-facing role, and clear written English', with no inflated or contradictory skill stack."
+      },
+      "remote_claim_validity": {
+        "score": "yellow",
+        "verdict": "The posting makes no remote or location claim, leaving the arrangement unknown.",
+        "evidence": "Only mentions support 'by email and phone'; no location, remote, hybrid, or on-site language appears."
+      },
+      "salary_realism": {
+        "score": "green",
+        "verdict": "A specific salary range is given and fits the role level.",
+        "evidence": "'Pay: $50,000 - $58,000 per year' is a narrow, realistic range for an entry-level customer success role in the US."
+      },
+      "effort_asymmetry": {
+        "score": "green",
+        "verdict": "The application process is simple and proportionate to the role.",
+        "evidence": "'Apply at https://pemberwick.example/careers' with no mention of assignments, unpaid trials, or multi-stage demands."
+      },
+      "compensation_red_flags": {
+        "score": "green",
+        "verdict": "Compensation is a straightforward annual salary with no concerning structures.",
+        "evidence": "Pay is listed as '$50,000 - $58,000 per year' with no commission-only, equity-only, unpaid trial, or vague 'competitive' language."
+      },
+      "posting_specificity": {
+        "score": "green",
+        "verdict": "Responsibilities are specific and quantified rather than generic filler.",
+        "evidence": "'Onboard 10-15 new clinics a month', 'Answer support tickets within one business day', and 'Write help-center articles for common questions'."
+      }
+    }
+  },
+  "made": {
+    "date": "2026-11-29",
+    "method": "a real run of the website's Quick Check prompts",
+    "simulated": [],
+    "model": "claude-sonnet-5-5"
+  }
+}

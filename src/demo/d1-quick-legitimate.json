@@ -1,0 +1,95 @@
+{
+  "id": "d1-quick-legitimate",
+  "title": "Quick Check: a legitimate posting",
+  "input": {
+    "text": "Senior Backend Engineer \u2014 Brindlecote\nLocation: Remote (US time zones)\n\nWe're hiring a Senior Backend Engineer to work on our payments API. You'll design\nand operate high-throughput services in Go and Ruby, own reliability for billing\nsystems, and collaborate with product teams on new payment features.\n\nRequirements:\n- 5+ years building distributed backend systems in production\n- Strong experience with relational databases and API design\n- Familiarity with payment systems is a plus\n\nCompensation: $185,000\u2013$240,000 base plus equity and benefits. We offer health,\ndental, 401(k) matching, and a remote work stipend. Brindlecote is an equal opportunity\nemployer.\n\nApply at https://careers.brindlecote.example/jobs with your resume."
+  },
+  "result": {
+    "overall_verdict": "likely_legitimate",
+    "summary": "The posting is specific, internally coherent, and includes a concrete, market-realistic salary range plus a standard benefits list and simple application path. The main caveat is that the company is not independently verifiable from the text alone, and the apply URL uses a .example domain, which is a placeholder TLD that should be checked.",
+    "mode": "quick_check",
+    "posting_title": "Senior Backend Engineer",
+    "posting_company": "Brindlecote",
+    "work_arrangement": "remote",
+    "work_arrangement_note": "Remote with US time zones required; no office or relocation requirement is mentioned.",
+    "key_findings": [
+      {
+        "type": "positive",
+        "text": "Compensation is stated explicitly as \"$185,000\u2013$240,000 base plus equity and benefits,\" which is realistic for a senior backend role in payments."
+      },
+      {
+        "type": "positive",
+        "text": "Responsibilities are concrete: \"design and operate high-throughput services in Go and Ruby, own reliability for billing systems\" on a payments API."
+      },
+      {
+        "type": "positive",
+        "text": "Title, seniority (5+ years), and tech stack (Go, Ruby, relational databases, API design) align coherently with the described work."
+      },
+      {
+        "type": "neutral",
+        "text": "Remote scope is limited to \"US time zones,\" a common and clearly disclosed constraint rather than a hidden restriction."
+      },
+      {
+        "type": "negative",
+        "text": "The apply link points to careers.brindlecote.example, a reserved placeholder TLD that cannot resolve publicly, so the application channel and company website cannot be verified."
+      },
+      {
+        "type": "negative",
+        "text": "The posting gives no company size, product description, funding, or team details, so legitimacy rests on the role content rather than verifiable company information."
+      }
+    ],
+    "categories": {
+      "company_legitimacy": {
+        "score": "yellow",
+        "verdict": "The company is named but nothing in the text lets us verify it, and the apply URL uses a placeholder domain.",
+        "evidence": "\"Brindlecote\" appears with no description, website, or funding info; the link is https://careers.brindlecote.example/jobs. An equal opportunity statement is present."
+      },
+      "size_claim_accuracy": {
+        "score": "green",
+        "verdict": "No size claims are made, so there is nothing inconsistent.",
+        "evidence": "No headcount or scale claims; the scope (payments API, billing systems) is plausible for a small to mid-size fintech."
+      },
+      "role_coherence": {
+        "score": "green",
+        "verdict": "The title matches the responsibilities and seniority.",
+        "evidence": "\"Senior Backend Engineer\" with duties to \"design and operate high-throughput services,\" \"own reliability for billing systems,\" and collaborate with product teams."
+      },
+      "keyword_believability": {
+        "score": "green",
+        "verdict": "The skills form a realistic, non-inflated stack for a senior payments backend role.",
+        "evidence": "\"Go and Ruby,\" \"distributed backend systems,\" \"relational databases and API design,\" and payment systems familiarity as a plus; 5+ years is reasonable for senior."
+      },
+      "remote_claim_validity": {
+        "score": "green",
+        "verdict": "Remote is stated plainly with only a transparent time-zone limitation.",
+        "evidence": "\"Location: Remote (US time zones)\" and a \"remote work stipend\" in benefits; no hybrid or relocation language."
+      },
+      "salary_realism": {
+        "score": "green",
+        "verdict": "A specific range that fits the market for senior backend payments engineers.",
+        "evidence": "\"$185,000\u2013$240,000 base plus equity and benefits\"; the range is reasonably tight and consistent with US senior engineering pay."
+      },
+      "effort_asymmetry": {
+        "score": "green",
+        "verdict": "The application process is minimal and proportionate.",
+        "evidence": "\"Apply at [URL] with your resume.\" No assessments, unpaid work, or lengthy forms are mentioned."
+      },
+      "compensation_red_flags": {
+        "score": "green",
+        "verdict": "Base salary is the primary component, with equity and standard benefits on top.",
+        "evidence": "\"base plus equity and benefits,\" \"health, dental, 401(k) matching, and a remote work stipend\"; no commission-only, unpaid trial, or vague \"competitive\" language."
+      },
+      "posting_specificity": {
+        "score": "green",
+        "verdict": "The posting names the product area, languages, and ownership scope, though it is fairly brief.",
+        "evidence": "\"payments API,\" \"Go and Ruby,\" \"own reliability for billing systems,\" \"new payment features\"; some detail on team and tooling is absent but there is no generic filler."
+      }
+    }
+  },
+  "made": {
+    "date": "2026-11-29",
+    "method": "a real run of the website's Quick Check prompts",
+    "simulated": [],
+    "model": "claude-sonnet-5-5"
+  }
+}

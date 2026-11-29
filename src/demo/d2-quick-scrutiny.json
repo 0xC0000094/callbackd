@@ -1,0 +1,99 @@
+{
+  "id": "d2-quick-scrutiny",
+  "title": "Quick Check: a posting that needs scrutiny",
+  "input": {
+    "text": "Title: Senior Growth Marketing Manager\nCompany: Stratovault Technologies\n\nAbout Us:\nStratovault is on a mission to revolutionize how modern enterprises\nthink about workflow automation. Backed by world-class investors,\nwe're scaling fast and building the future of work.\n\nThe Role:\nWe're looking for a Senior Growth Marketing Manager to own end-to-end\ngrowth at Stratovault. You'll work cross-functionally with product,\nengineering, sales, customer success, and our executive team to drive\nmeaningful business outcomes through data-driven marketing strategies.\n\nWhat You'll Do:\n- Develop and execute comprehensive growth strategies\n- Own the full marketing funnel from awareness to retention\n- Build and scale paid acquisition channels\n- Lead SEO, content, and lifecycle marketing initiatives\n- Manage email marketing, marketing automation, and CRM\n- Conduct A/B tests and optimize conversion across channels\n- Drive product-led growth initiatives\n- Collaborate with sales on demand generation and ABM\n- Build and manage the marketing team as we scale\n- Report directly to the CEO\n- Other duties as required\n\nWhat You'll Bring:\n- 7+ years of growth marketing experience at high-growth B2B SaaS companies\n- Proven track record of scaling companies from $1M to $100M+ ARR\n- Expert-level proficiency in HubSpot, Marketo, Pardot, Salesforce,\n  Mixpanel, Amplitude, Segment, GA4, Looker, Tableau\n- Deep experience with SQL, Python, and statistical analysis\n- Experience managing teams of 5+ marketers\n- Strong understanding of brand, performance, content, lifecycle,\n  and product marketing\n- MBA from a top program preferred\n- Bachelor's in Computer Science, Marketing, Statistics, or related field\n- Excellent written and verbal communication skills\n\nCompensation & Benefits:\n- Competitive salary commensurate with experience\n- Meaningful equity package\n- Comprehensive health, dental, and vision insurance\n- Flexible PTO\n- Remote-friendly (we have a strong preference for candidates in\n  PST/EST timezones who can occasionally travel to our headquarters)\n- Annual learning & development stipend\n\nHiring Process:\n1. Initial recruiter screen (30 min)\n2. Hiring manager interview (60 min)\n3. Case study presentation (please prepare a 90-minute presentation\n   on a growth strategy you've executed, including spreadsheets,\n   dashboards, and a written 5-page report)\n4. Cross-functional panel interviews (4-5 hours total)\n5. Executive interviews with CEO and Head of Product\n6. Take-home project (8-12 hours)\n7. References (3-5 professional references)\n8. Final round\n\nStratovault is an equal opportunity employer."
+  },
+  "result": {
+    "overall_verdict": "needs_scrutiny",
+    "summary": "The posting describes a plausible-looking but unrealistic role: one person is expected to cover every marketing discipline, lead a team, and report to the CEO, with no salary figure or concrete company details. The 8-stage hiring process, including a 90-minute presentation, a 5-page report, and an 8-12 hour take-home project, is extreme and suggests free work extraction or a disorganized employer.",
+    "mode": "quick_check",
+    "posting_title": "Senior Growth Marketing Manager",
+    "posting_company": "Stratovault Technologies",
+    "work_arrangement": "remote",
+    "work_arrangement_note": "Described as 'remote-friendly' but with a strong preference for PST/EST timezone candidates who can occasionally travel to headquarters (location not stated).",
+    "key_findings": [
+      {
+        "type": "negative",
+        "text": "The hiring process has 8 stages, including a 90-minute presentation with spreadsheets, dashboards and a 5-page report, 4-5 hours of panel interviews, and an 8-12 hour take-home project, which is heavy for a manager-level role and risks unpaid work extraction."
+      },
+      {
+        "type": "negative",
+        "text": "Compensation is only 'Competitive salary commensurate with experience' and 'Meaningful equity package', with no range, which hides the key number and is a vague-compensation red flag."
+      },
+      {
+        "type": "negative",
+        "text": "Company description is pure buzzwords ('revolutionize how modern enterprises think about workflow automation', 'Backed by world-class investors') with no product, investors, funding stage, headcount, location, or website."
+      },
+      {
+        "type": "negative",
+        "text": "Requirements are unrealistic: expert proficiency in HubSpot, Marketo, Pardot, Salesforce, Mixpanel, Amplitude, Segment, GA4, Looker and Tableau plus SQL, Python, and a track record of scaling from $1M to $100M+ ARR."
+      },
+      {
+        "type": "negative",
+        "text": "Scope is an everything-role: brand, performance, SEO, lifecycle, PLG, ABM, CRM, and building the team, while the filler line 'Other duties as required' adds to the generic feel."
+      },
+      {
+        "type": "neutral",
+        "text": "Reporting directly to the CEO and building the marketing team 'as we scale' suggest an early-stage startup, which is consistent with the broad scope but not with 'Pardot AND Marketo AND HubSpot' tool breadth or a heavy multi-stage process."
+      },
+      {
+        "type": "positive",
+        "text": "Benefits are listed (health, dental and vision, flexible PTO, L&D stipend) and the title matches the responsibilities, with an equal opportunity statement included."
+      }
+    ],
+    "categories": {
+      "company_legitimacy": {
+        "score": "yellow",
+        "verdict": "The company is described only in generic startup language with nothing verifiable.",
+        "evidence": "'Backed by world-class investors, we're scaling fast' with no investor names, product name, location, website, or funding stage; the 'headquarters' is never identified."
+      },
+      "size_claim_accuracy": {
+        "score": "yellow",
+        "verdict": "Implied size is inconsistent: a startup hiring its first marketing leader but demanding enterprise-scale experience and a multi-stage process.",
+        "evidence": "'Build and manage the marketing team as we scale' and reporting to the CEO imply a small team, while 'Cross-functional panel interviews (4-5 hours total)' and an executive round suggest a larger organization; no headcount is given."
+      },
+      "role_coherence": {
+        "score": "yellow",
+        "verdict": "The title fits growth marketing, but the scope spans several distinct senior roles.",
+        "evidence": "One person is to 'Own the full marketing funnel', run paid, SEO, lifecycle, PLG, ABM and CRM, and also 'Build and manage the marketing team' while reporting to the CEO."
+      },
+      "keyword_believability": {
+        "score": "red",
+        "verdict": "The tool and skill list is an implausible laundry list that no real candidate or team would need.",
+        "evidence": "'Expert-level proficiency in HubSpot, Marketo, Pardot, Salesforce, Mixpanel, Amplitude, Segment, GA4, Looker, Tableau' plus SQL, Python, statistics, MBA preferred, and a $1M to $100M+ ARR track record."
+      },
+      "remote_claim_validity": {
+        "score": "yellow",
+        "verdict": "Remote is claimed but with timezone preferences and travel expectations that leave the real arrangement unclear.",
+        "evidence": "'Remote-friendly (we have a strong preference for candidates in PST/EST timezones who can occasionally travel to our headquarters)' with no headquarters location or travel frequency."
+      },
+      "salary_realism": {
+        "score": "red",
+        "verdict": "No salary figure or range is provided for a senior role.",
+        "evidence": "Only 'Competitive salary commensurate with experience'; no range, currency, or band."
+      },
+      "effort_asymmetry": {
+        "score": "red",
+        "verdict": "The process demands far more candidate effort than is reasonable before any offer.",
+        "evidence": "8 stages including a 90-minute presentation with 'spreadsheets, dashboards, and a written 5-page report', 4-5 hours of panels, an '8-12 hours' take-home project, and 3-5 references before the final round."
+      },
+      "compensation_red_flags": {
+        "score": "yellow",
+        "verdict": "Compensation is vague and leans on unquantified equity, though a base salary is at least mentioned.",
+        "evidence": "'Competitive salary commensurate with experience' and 'Meaningful equity package' with no amounts, percentages, or vesting details."
+      },
+      "posting_specificity": {
+        "score": "red",
+        "verdict": "Responsibilities are generic bullet-point filler with no concrete goals, metrics, or product detail.",
+        "evidence": "'Develop and execute comprehensive growth strategies', 'Drive product-led growth initiatives', 'Other duties as required'; no targets, budget, team size, product, or ICP."
+      }
+    }
+  },
+  "made": {
+    "date": "2026-11-29",
+    "method": "a real run of the website's Quick Check prompts",
+    "simulated": [],
+    "model": "claude-sonnet-5-5"
+  }
+}

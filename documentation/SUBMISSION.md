@@ -60,7 +60,7 @@ What surprised me most: web search alone can't actually verify much. It reads pa
 
 ## Challenges
 
-Scraping works on company careers pages and breaks on LinkedIn, Indeed, and JobBank. The demo is scoped to the happy path with a text-paste fallback for walled gardens. Acknowledged in the product, not hidden.
+Scraping works on company careers pages and breaks on LinkedIn, Indeed, Job Bank, Glassdoor, ZipRecruiter, and Monster. The demo is scoped to the happy path with a text-paste fallback for walled gardens. Acknowledged in the product, not hidden.
 
 The agentic mode takes 30 to 60 seconds — in practice closer to 100 with the verification tools running. The loading state had to make that feel purposeful rather than broken, showing what is actually happening rather than a spinner.
 

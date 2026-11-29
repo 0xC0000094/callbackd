@@ -1,7 +1,7 @@
 // Runs in the extension popup. Talks to the current tab via chrome.scripting,
-// then opens callbackd.vercel.app with the scraped data as a hash payload.
+// then opens callbackd.jamesventura.dev with the scraped data as a hash payload.
 
-const WEB_APP_URL = "https://callbackd.vercel.app";
+const WEB_APP_URL = "https://callbackd.jamesventura.dev";
 const MAX_TEXT_CHARS = 20000;
 
 const $pageUrl = document.getElementById("page-url");

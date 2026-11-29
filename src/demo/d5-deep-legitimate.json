@@ -1,0 +1,226 @@
+{
+  "id": "d5-deep-legitimate",
+  "title": "Deep Research: a clean posting from a company the web cannot confirm",
+  "note": "Quick Check rates this posting as legitimate. Deep Research could not find the company on the web, so it asks for scrutiny.",
+  "input": {
+    "text": "Senior Backend Engineer \u2014 Brindlecote\nLocation: Remote (US time zones)\n\nWe're hiring a Senior Backend Engineer to work on our payments API. You'll design\nand operate high-throughput services in Go and Ruby, own reliability for billing\nsystems, and collaborate with product teams on new payment features.\n\nRequirements:\n- 5+ years building distributed backend systems in production\n- Strong experience with relational databases and API design\n- Familiarity with payment systems is a plus\n\nCompensation: $185,000\u2013$240,000 base plus equity and benefits. We offer health,\ndental, 401(k) matching, and a remote work stipend. Brindlecote is an equal opportunity\nemployer.\n\nApply at https://careers.brindlecote.example/jobs with your resume."
+  },
+  "result": {
+    "overall_verdict": "needs_scrutiny",
+    "summary": "The posting is specific and internally coherent, with a realistic salary range and no fee or comp red flags. However, the company could not be verified: web search found no mention of Brindlecote, and the only domain provided uses the reserved .example TLD, so the tool results are simulated and not real evidence. Treat the employer as unverified until a real domain, registry filing or product surface is confirmed.",
+    "mode": "deep_research",
+    "posting_title": "Senior Backend Engineer",
+    "posting_company": "Brindlecote",
+    "work_arrangement": "remote",
+    "work_arrangement_note": "Remote, with US time zones stated as the only location constraint.",
+    "key_findings": [
+      {
+        "type": "negative",
+        "text": "A web search for the company name plus payments API and the role returned no pages mentioning the company, which is a gap for a firm claiming to run a payments API."
+      },
+      {
+        "type": "negative",
+        "text": "The application link uses the reserved .example TLD, which cannot be a real public domain. The WHOIS, Wayback and header tool results were flagged as simulated, so they offer no real proof of domain age, archive history or a live careers page."
+      },
+      {
+        "type": "positive",
+        "text": "The posting states a concrete base range of $185,000\u2013$240,000 with equity, 401(k) match and a remote stipend, and has no fee or commission structure."
+      },
+      {
+        "type": "positive",
+        "text": "Responsibilities (Go and Ruby services, billing reliability, payments API) and requirements (5+ years distributed systems, relational databases, API design) fit together coherently for a senior backend role."
+      },
+      {
+        "type": "neutral",
+        "text": "The text is fairly short and lacks team size, named products, interview process or hiring manager details. It has no prompt-injection content."
+      },
+      {
+        "type": "neutral",
+        "text": "Salary reasoning here comes from general knowledge of senior fintech backend pay, not a Levels.fyi lookup. The range is high but plausible for remote US senior payments roles."
+      }
+    ],
+    "categories": {
+      "company_legitimacy": {
+        "score": "yellow",
+        "verdict": "The company could not be verified from public sources.",
+        "evidence": "Web search returned no results naming the company. The only domain is careers.brindlecote.example, a reserved TLD, and the WHOIS (2014 registration), Wayback (2015 to 2026) and header (HTTP 200, nginx) results were all marked simulated, so I do not treat them as real evidence. No registry filing, recruiter, or product surface was found."
+      },
+      "size_claim_accuracy": {
+        "score": "yellow",
+        "verdict": "No size claim is made and none could be checked.",
+        "evidence": "The posting gives no headcount or funding. Searches found no funding, investor or GitHub information for the company."
+      },
+      "role_coherence": {
+        "score": "green",
+        "verdict": "The title matches the described duties.",
+        "evidence": "Designing and operating high-throughput services, owning billing reliability and collaborating with product teams is typical scope for a senior backend payments role. Search results showed similar verified payments backend postings with comparable scope."
+      },
+      "keyword_believability": {
+        "score": "green",
+        "verdict": "The skill set is consistent.",
+        "evidence": "Go and Ruby, relational databases, API design and distributed systems fit together for payments infrastructure. Payments experience is listed only as a plus."
+      },
+      "remote_claim_validity": {
+        "score": "green",
+        "verdict": "The remote claim is clear with a mild time-zone caveat.",
+        "evidence": "The posting says 'Remote (US time zones)' and mentions a remote work stipend, with no hidden on-site requirement."
+      },
+      "salary_realism": {
+        "score": "green",
+        "verdict": "The pay is specific and plausible for the level.",
+        "evidence": "$185,000\u2013$240,000 base plus equity is on the high side but in line with senior remote fintech backend pay. I did not run a direct Levels.fyi comparison, so this rests on general market knowledge."
+      },
+      "effort_asymmetry": {
+        "score": "green",
+        "verdict": "The application ask is proportionate.",
+        "evidence": "The posting asks only for a resume through a careers page, with no tests, fees or unusual steps."
+      },
+      "compensation_red_flags": {
+        "score": "green",
+        "verdict": "No problematic compensation structure.",
+        "evidence": "Base salary is stated alongside standard benefits. There is no commission-only pay, unpaid trial, equity-only offer, or request for money."
+      },
+      "posting_specificity": {
+        "score": "yellow",
+        "verdict": "The posting is reasonably specific but short, and its provenance is unconfirmed.",
+        "evidence": "It names the stack and the payments and billing focus, but has few company-specific details. No duplicate copies were found in search, and the Wayback data is simulated."
+      }
+    },
+    "research_trail": [
+      {
+        "topic": "Company verification",
+        "summary": "Searched for the company name with payments API and the role title. No results mentioned the company, only unrelated generic postings.",
+        "queries": [
+          "Brindlecote payments API company Senior Backend Engineer"
+        ],
+        "sources": []
+      },
+      {
+        "topic": "Domain and posting provenance",
+        "summary": "Ran the domain, archive and header tools on the only domain in the posting. The domain uses the reserved .example TLD and every result was marked simulated, so none of it counts as real evidence.",
+        "queries": [],
+        "sources": []
+      },
+      {
+        "topic": "Role and salary context",
+        "summary": "Search surfaced comparable senior backend payments roles with similar scope. No direct compensation benchmark was retrieved.",
+        "queries": [
+          "Brindlecote payments API company Senior Backend Engineer"
+        ],
+        "sources": []
+      }
+    ],
+    "checks": [
+      {
+        "group": "Identity & authorship",
+        "signal": "WHOIS lookup",
+        "status": "inconclusive",
+        "detail": "Tool returned a 2014 registration, but the result was marked simulated and the TLD is reserved (.example)."
+      },
+      {
+        "group": "Identity & authorship",
+        "signal": "Registry match",
+        "status": "inconclusive",
+        "detail": "The one search run found no registry filing or company page mentioning the name."
+      },
+      {
+        "group": "Identity & authorship",
+        "signal": "Recruiter graph",
+        "status": "skipped",
+        "detail": "The posting names no recruiter or hiring manager."
+      },
+      {
+        "group": "Identity & authorship",
+        "signal": "Copy novelty",
+        "status": "inconclusive",
+        "detail": "Search found no duplicate copies, but the wording is fairly standard for the role."
+      },
+      {
+        "group": "Posting provenance",
+        "signal": "Snapshot trace",
+        "status": "inconclusive",
+        "detail": "Tool returned first-seen 2015 and last-seen 2026-11-20, but the result was marked simulated."
+      },
+      {
+        "group": "Posting provenance",
+        "signal": "Repost diff",
+        "status": "inconclusive",
+        "detail": "No identical listing was found on other boards in the one search."
+      },
+      {
+        "group": "Posting provenance",
+        "signal": "Community signal",
+        "status": "inconclusive",
+        "detail": "No community threads or applicant reports were found for the company."
+      },
+      {
+        "group": "Posting provenance",
+        "signal": "Server hints",
+        "status": "inconclusive",
+        "detail": "Tool returned HTTP 200, nginx and a Last-Modified of 2026-11-23, but the result was marked simulated."
+      },
+      {
+        "group": "Compensation reality",
+        "signal": "Comp percentile",
+        "status": "inconclusive",
+        "detail": "No Levels.fyi lookup was run. The range looks plausible from general market knowledge."
+      },
+      {
+        "group": "Compensation reality",
+        "signal": "Equity sanity",
+        "status": "inconclusive",
+        "detail": "Equity is mentioned without any figures to evaluate."
+      },
+      {
+        "group": "Compensation reality",
+        "signal": "Scope ratio",
+        "status": "clear",
+        "detail": "Duties and requirements are proportionate to the senior level and stated pay."
+      },
+      {
+        "group": "Compensation reality",
+        "signal": "Process fees",
+        "status": "clear",
+        "detail": "The posting asks for only a resume and mentions no fees or deposits."
+      },
+      {
+        "group": "Company viability",
+        "signal": "Product surface",
+        "status": "inconclusive",
+        "detail": "No product, signup, status page or changelog was found in search."
+      },
+      {
+        "group": "Company viability",
+        "signal": "Founder graph",
+        "status": "skipped",
+        "detail": "The posting names no founders or leadership."
+      },
+      {
+        "group": "Company viability",
+        "signal": "Funding ledger",
+        "status": "inconclusive",
+        "detail": "No funding or investor information was found for the company."
+      },
+      {
+        "group": "Company viability",
+        "signal": "Code activity",
+        "status": "inconclusive",
+        "detail": "No public code organization was found in search."
+      }
+    ],
+    "queries": [
+      "Brindlecote payments API company Senior Backend Engineer"
+    ],
+    "sources": [
+      "https://careers.brindlecote.example/jobs"
+    ]
+  },
+  "made": {
+    "date": "2026-11-29",
+    "method": "a real run of the website's Deep Research prompts, with web search and the three lookups",
+    "simulated": [
+      "the lookups of the fictional domain brindlecote.example (domain registration, Internet Archive, page headers)"
+    ],
+    "model": "claude-sonnet-5-5, claude-haiku-5-5"
+  }
+}

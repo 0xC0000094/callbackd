@@ -1,0 +1,95 @@
+{
+  "id": "d8-hybrid",
+  "title": "Work arrangement: hybrid",
+  "input": {
+    "text": "Data Analyst \u2014 Fernhollow Logistics\nLocation: Hybrid, 3 days a week in our Denver office\n\nFernhollow Logistics plans freight routes for regional grocery chains. Our analytics team\nof six builds the weekly demand forecasts that 40 distribution centers use.\n\nWhat you'll do:\n- Maintain the SQL models behind the weekly demand forecast\n- Build dashboards in our BI tool for the operations leads\n- Investigate forecast misses with the planning team every Monday\n\nWhat we look for:\n- 2+ years of SQL and spreadsheet analysis\n- Clear writing about numbers for non-technical readers\n\nPay: $78,000 - $92,000 per year, plus health, dental, and 401(k) matching.\nInterview process: a 30-minute call, a take-home exercise (2 hours), and a panel interview.\nApply at https://careers.fernhollow.example/data-analyst"
+  },
+  "result": {
+    "overall_verdict": "likely_legitimate",
+    "summary": "The posting is specific and coherent: it names concrete responsibilities, a clear team size, a realistic salary range, benefits, and a proportionate interview process. The main caveat is that the company's existence can't be verified from the text alone, and the application link uses an example domain.",
+    "mode": "quick_check",
+    "posting_title": "Data Analyst",
+    "posting_company": "Fernhollow Logistics",
+    "work_arrangement": "hybrid",
+    "work_arrangement_note": "Hybrid, 3 days a week in the Denver office.",
+    "key_findings": [
+      {
+        "type": "positive",
+        "text": "Salary is stated as a specific range ($78,000 - $92,000 per year) with health, dental, and 401(k) matching, which is realistic for a 2+ year data analyst in Denver."
+      },
+      {
+        "type": "positive",
+        "text": "Responsibilities are concrete: maintaining SQL models behind the weekly demand forecast, building BI dashboards for operations leads, and investigating forecast misses every Monday."
+      },
+      {
+        "type": "positive",
+        "text": "The interview process is clearly described and proportionate: a 30-minute call, a 2-hour take-home exercise, and a panel interview."
+      },
+      {
+        "type": "positive",
+        "text": "Company context is specific and plausible: it plans freight routes for regional grocery chains, with an analytics team of six serving 40 distribution centers."
+      },
+      {
+        "type": "neutral",
+        "text": "The apply link is at careers.fernhollow.example, an example-style domain, and the company has no other verifiable details (website, address, leadership), so the company can't be confirmed from the posting alone."
+      },
+      {
+        "type": "neutral",
+        "text": "Hybrid arrangement is transparent: 3 days a week in the Denver office, with no hidden location requirements."
+      }
+    ],
+    "categories": {
+      "company_legitimacy": {
+        "score": "yellow",
+        "verdict": "The company description is plausible and specific, but nothing in the text independently verifies its existence.",
+        "evidence": "Describes planning freight routes for regional grocery chains and a Denver office, but gives no website, address, or leadership; the apply URL uses an '.example' domain."
+      },
+      "size_claim_accuracy": {
+        "score": "green",
+        "verdict": "The stated size details are modest and consistent with a mid-sized logistics firm.",
+        "evidence": "\"Our analytics team of six builds the weekly demand forecasts that 40 distribution centers use.\""
+      },
+      "role_coherence": {
+        "score": "green",
+        "verdict": "The Data Analyst title matches the described duties.",
+        "evidence": "Maintaining SQL forecast models, building BI dashboards, and investigating forecast misses are standard analyst responsibilities."
+      },
+      "keyword_believability": {
+        "score": "green",
+        "verdict": "The required skills are few, coherent, and appropriate for the level.",
+        "evidence": "\"2+ years of SQL and spreadsheet analysis\" and \"Clear writing about numbers for non-technical readers\"; no inflated or mismatched tech stack."
+      },
+      "remote_claim_validity": {
+        "score": "green",
+        "verdict": "No remote claim is made; the hybrid requirement is stated plainly.",
+        "evidence": "\"Hybrid, 3 days a week in our Denver office.\""
+      },
+      "salary_realism": {
+        "score": "green",
+        "verdict": "A specific, market-realistic salary range is provided.",
+        "evidence": "\"$78,000 - $92,000 per year\" for a data analyst with 2+ years of experience in Denver."
+      },
+      "effort_asymmetry": {
+        "score": "green",
+        "verdict": "The application process is reasonable for a mid-level analyst role.",
+        "evidence": "\"a 30-minute call, a take-home exercise (2 hours), and a panel interview\"; the take-home is time-boxed."
+      },
+      "compensation_red_flags": {
+        "score": "green",
+        "verdict": "Compensation is a straightforward salary with standard benefits and no concerning structures.",
+        "evidence": "\"Pay: $78,000 - $92,000 per year, plus health, dental, and 401(k) matching.\" No commission-only, equity-only, or unpaid trial work."
+      },
+      "posting_specificity": {
+        "score": "green",
+        "verdict": "Responsibilities and context are specific rather than generic filler.",
+        "evidence": "References weekly demand forecasts, SQL models, BI dashboards for operations leads, and Monday forecast-miss reviews with the planning team."
+      }
+    }
+  },
+  "made": {
+    "date": "2026-11-29",
+    "method": "a real run of the website's Quick Check prompts",
+    "simulated": [],
+    "model": "claude-sonnet-5-5"
+  }
+}

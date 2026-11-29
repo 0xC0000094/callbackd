@@ -1,13 +1,14 @@
 {
   "name": "callbackd",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "package:skill": "node scripts/package-skill.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.98.0",

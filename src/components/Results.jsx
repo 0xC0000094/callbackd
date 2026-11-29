@@ -1,61 +1,33 @@
-const CATEGORY_LABELS = {
-  company_legitimacy: "Company Legitimacy",
-  size_claim_accuracy: "Size Claim Accuracy",
-  role_coherence: "Role Coherence",
-  keyword_believability: "Keyword Believability",
-  remote_claim_validity: "Remote Claim Validity",
-  salary_realism: "Salary Realism",
-  effort_asymmetry: "Effort Asymmetry",
-  compensation_red_flags: "Compensation Red Flags",
-  posting_specificity: "Posting Specificity",
-};
+import {
+  ARRANGEMENTS,
+  CATEGORIES,
+  CHECK_GROUPS,
+  CHECK_STATUSES,
+  SCORES,
+  VERDICTS,
+} from "../rubric.js";
+import { ExampleLabel } from "./DemoPicker.jsx";
 
-const CATEGORY_SHORT = {
-  company_legitimacy: "Company",
-  size_claim_accuracy: "Size",
-  role_coherence: "Role",
-  keyword_believability: "Skills",
-  remote_claim_validity: "Remote",
-  salary_realism: "Salary",
-  effort_asymmetry: "Effort",
-  compensation_red_flags: "Comp flags",
-  posting_specificity: "Detail",
-};
+const CATEGORY_LABELS = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]));
+const CATEGORY_SHORT = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.short]));
+const CATEGORY_ORDER = CATEGORIES.map((c) => c.id);
 
-const CATEGORY_ORDER = [
-  "company_legitimacy",
-  "size_claim_accuracy",
-  "role_coherence",
-  "keyword_believability",
-  "remote_claim_validity",
-  "salary_realism",
-  "effort_asymmetry",
-  "compensation_red_flags",
-  "posting_specificity",
-];
-
-const VERDICT_STYLES = {
-  likely_legitimate: {
-    label: "Likely Legitimate",
-    icon: "✓",
+const HERO_COLORS = {
+  green: {
     bg: "bg-gradient-to-br from-emerald-50 to-emerald-100",
     border: "border-emerald-300",
     text: "text-emerald-900",
     accent: "text-emerald-700",
     iconBg: "bg-emerald-500",
   },
-  needs_scrutiny: {
-    label: "Needs Scrutiny",
-    icon: "!",
+  amber: {
     bg: "bg-gradient-to-br from-amber-50 to-amber-100",
     border: "border-amber-300",
     text: "text-amber-900",
     accent: "text-amber-700",
     iconBg: "bg-amber-500",
   },
-  high_risk: {
-    label: "High Risk",
-    icon: "✕",
+  red: {
     bg: "bg-gradient-to-br from-rose-50 to-rose-100",
     border: "border-rose-300",
     text: "text-rose-900",
@@ -64,29 +36,31 @@ const VERDICT_STYLES = {
   },
 };
 
-const SCORE_STYLES = {
+const VERDICT_STYLES = Object.fromEntries(
+  VERDICTS.map((v) => [v.id, { label: v.label, icon: v.icon, ...HERO_COLORS[v.color] }]),
+);
+
+const SCORE_COLORS = {
   green: {
     dot: "bg-emerald-500",
-    bar: "bg-emerald-500",
     chip: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    label: "Green",
     cardAccent: "border-l-emerald-400",
   },
-  yellow: {
+  amber: {
     dot: "bg-amber-500",
-    bar: "bg-amber-500",
     chip: "bg-amber-50 text-amber-700 border-amber-200",
-    label: "Yellow",
     cardAccent: "border-l-amber-400",
   },
   red: {
     dot: "bg-rose-500",
-    bar: "bg-rose-500",
     chip: "bg-rose-50 text-rose-700 border-rose-200",
-    label: "Red",
     cardAccent: "border-l-rose-400",
   },
 };
+
+const SCORE_STYLES = Object.fromEntries(
+  SCORES.map((s) => [s.id, { label: s.label, ...SCORE_COLORS[s.color] }]),
+);
 
 const FINDING_STYLES = {
   positive: {
@@ -106,23 +80,21 @@ const FINDING_STYLES = {
   },
 };
 
-const CHECK_GROUP_ORDER = [
-  "Identity & authorship",
-  "Posting provenance",
-  "Compensation reality",
-  "Company viability",
-];
+const CHECK_GROUP_ORDER = CHECK_GROUPS.map((g) => g.group);
+const LOOKUP_SIGNALS = new Set(
+  CHECK_GROUPS.flatMap((g) => g.signals).filter((s) => s.tool).map((s) => s.name),
+);
 
-const CHECK_STATUS_STYLES = {
-  clear: { dot: "bg-emerald-500", label: "Clear", text: "text-emerald-700" },
-  flag: { dot: "bg-rose-500", label: "Flag", text: "text-rose-700" },
-  inconclusive: {
-    dot: "bg-amber-500",
-    label: "Inconclusive",
-    text: "text-amber-700",
-  },
-  skipped: { dot: "bg-zinc-300", label: "Not checked", text: "text-zinc-400" },
+const CHECK_COLORS = {
+  green: { dot: "bg-emerald-500", text: "text-emerald-700" },
+  red: { dot: "bg-rose-500", text: "text-rose-700" },
+  amber: { dot: "bg-amber-500", text: "text-amber-700" },
+  gray: { dot: "bg-zinc-300", text: "text-zinc-400" },
 };
+
+const CHECK_STATUS_STYLES = Object.fromEntries(
+  CHECK_STATUSES.map((s) => [s.id, { label: s.label, ...CHECK_COLORS[s.color] }]),
+);
 
 function groupChecks(checks) {
   const byGroup = {};
@@ -156,9 +128,8 @@ function safeHref(url) {
   }
 }
 
-const ARRANGEMENT_STYLES = {
+const ARRANGEMENT_LOOKS = {
   remote: {
-    label: "Remote",
     icon: "🌐",
     bg: "bg-gradient-to-br from-sky-50 to-sky-100",
     border: "border-sky-300",
@@ -167,7 +138,6 @@ const ARRANGEMENT_STYLES = {
     iconBg: "bg-sky-500",
   },
   hybrid: {
-    label: "Hybrid",
     icon: "⇆",
     bg: "bg-gradient-to-br from-violet-50 to-violet-100",
     border: "border-violet-300",
@@ -176,7 +146,6 @@ const ARRANGEMENT_STYLES = {
     iconBg: "bg-violet-500",
   },
   in_person: {
-    label: "In-person",
     icon: "🏢",
     bg: "bg-gradient-to-br from-zinc-50 to-zinc-100",
     border: "border-zinc-300",
@@ -185,7 +154,6 @@ const ARRANGEMENT_STYLES = {
     iconBg: "bg-zinc-700",
   },
   unclear: {
-    label: "Unclear",
     icon: "?",
     bg: "bg-gradient-to-br from-amber-50 to-amber-100",
     border: "border-amber-300",
@@ -194,6 +162,10 @@ const ARRANGEMENT_STYLES = {
     iconBg: "bg-amber-500",
   },
 };
+
+const ARRANGEMENT_STYLES = Object.fromEntries(
+  ARRANGEMENTS.map((a) => [a.id, { label: a.label, ...ARRANGEMENT_LOOKS[a.id] }]),
+);
 
 function countScores(categories) {
   const counts = { green: 0, yellow: 0, red: 0 };
@@ -204,11 +176,12 @@ function countScores(categories) {
   return counts;
 }
 
-export default function Results({ result, job, onReset }) {
+export default function Results({ result, job, onReset, example }) {
   const verdictKey = result.overall_verdict || "needs_scrutiny";
   const verdict = VERDICT_STYLES[verdictKey] || VERDICT_STYLES.needs_scrutiny;
   const modeLabel =
-    result.mode === "deep_research" ? "Deep Research — Verified" : "Quick Check";
+    (result.mode === "deep_research" ? "Deep Research — Verified" : "Quick Check") +
+    (result.provider?.label ? ` · ${result.provider.label}` : "");
   const counts = countScores(result.categories);
   const findings = Array.isArray(result.key_findings) ? result.key_findings : [];
   const sources = Array.isArray(result.sources) ? result.sources : [];
@@ -216,6 +189,7 @@ export default function Results({ result, job, onReset }) {
   const checks = Array.isArray(result.checks) ? result.checks : [];
   const isDeep = result.mode === "deep_research";
   const { byGroup: checksByGroup, order: checkGroups } = groupChecks(checks);
+  const simulatedLookups = example?.made?.simulated?.length > 0;
 
   return (
     <div className="w-full max-w-3xl mx-auto">
@@ -230,6 +204,12 @@ export default function Results({ result, job, onReset }) {
           {modeLabel}
         </span>
       </div>
+
+      {example && (
+        <div className="mb-6">
+          <ExampleLabel demo={example} />
+        </div>
+      )}
 
       <div className="mb-6">
         <div className="text-xs uppercase tracking-wide text-zinc-500 mb-1">
@@ -388,6 +368,11 @@ export default function Results({ result, job, onReset }) {
                           <span className="font-medium text-zinc-800">
                             {c?.signal}
                           </span>
+                          {simulatedLookups && LOOKUP_SIGNALS.has(c?.signal) && (
+                            <span className="text-[10px] uppercase tracking-wide text-sky-700 bg-sky-50 border border-sky-200 rounded px-1.5">
+                              simulated lookup
+                            </span>
+                          )}
                           <span
                             className={`ml-auto text-[10px] uppercase tracking-wide ${st.text}`}
                           >

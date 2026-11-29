@@ -1,53 +1,53 @@
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import JobInput from "./components/JobInput.jsx";
 import LoadingState from "./components/LoadingState.jsx";
 import Results from "./components/Results.jsx";
-import ComingSoon from "./components/ComingSoon.jsx";
+import DemoPicker, { DemoIntro } from "./components/DemoPicker.jsx";
 import { APP_VERSION } from "./version.js";
 
+
+const QUICK_REPLAY = ["reading", "analyzing", "writing"];
+const DEEP_REPLAY = ["reading", "researching", "verifying", "writing"];
+const REPLAY_STEP_MS = 700;
+const EMPTY_DRAFT = { url: "", text: "" };
+
 export default function App() {
-  // Server-authoritative gate. We ignore the local clock entirely — a
-  // visitor who fast-forwards their PC clock still gets locked out of
-  // the analyzer UI, not just the API.
-  // null = checking, false = gated, true = live
-  const [launched, setLaunched] = useState(null);
-  const [serverInfo, setServerInfo] = useState(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    async function check() {
-      try {
-        const r = await fetch("/api/launchStatus", { cache: "no-store" });
-        const data = await r.json();
-        if (cancelled) return;
-        setServerInfo(data);
-        setLaunched(!!data.launched);
-      } catch {
-        // Server unreachable — fail closed. Splash stays up.
-        if (!cancelled) setLaunched(false);
-      }
-    }
-    check();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  if (!launched) {
-    return <ComingSoon serverInfo={serverInfo} />;
-  }
-  return <MainApp />;
-}
-
-function MainApp() {
   const [step, setStep] = useState("input");
   const [job, setJob] = useState(null);
   const [mode, setMode] = useState(null);
   const [currentStep, setCurrentStep] = useState("reading");
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+  const [demo, setDemo] = useState(null);
+  const [demoOnly, setDemoOnly] = useState(false);
+  const [draft, setDraft] = useState(EMPTY_DRAFT);
+  const run = useRef(0);
 
-  async function handleRun(j, m) {
+  function startDemo(d) {
+    setDemo(d);
+    setError("");
+    if (d.handoff || d.scrape) setStep("demo-intro");
+    else playDemo(d);
+  }
+
+  async function playDemo(d) {
+    const id = ++run.current;
+    setMode(d.mode);
+    setStep("loading");
+    const steps = d.mode === "deep" ? DEEP_REPLAY : QUICK_REPLAY;
+    for (const s of steps) {
+      if (run.current !== id) return;
+      setCurrentStep(s);
+      await new Promise((done) => setTimeout(done, REPLAY_STEP_MS));
+    }
+    if (run.current !== id) return;
+    setJob({ title: d.result.posting_title, company: d.result.posting_company });
+    setResult(d.result);
+    setStep("results");
+  }
+
+  async function handleRun(j, m, provider) {
+    setDemo(null);
     setJob(j);
     setMode(m);
     setCurrentStep("reading");
@@ -64,6 +64,7 @@ function MainApp() {
           jobDescription: j.jobDescription,
           company: j.company,
           title: j.title,
+          ...(provider ? { provider } : {}),
         }),
       });
 
@@ -72,6 +73,7 @@ function MainApp() {
         try {
           const data = await r.json();
           msg = data.error || msg;
+          if (data.demo) setDemoOnly(true);
         } catch {
           // ignore
         }
@@ -149,6 +151,9 @@ function MainApp() {
   }
 
   function reset() {
+    run.current++;
+    setDemo(null);
+    setDraft(EMPTY_DRAFT);
     setStep("input");
     setJob(null);
     setMode(null);
@@ -191,12 +196,16 @@ function MainApp() {
           </div>
         )}
 
-        {step === "input" && <JobInput onSubmit={handleRun} />}
+        {step === "input" && <DemoPicker onPick={startDemo} highlight={demoOnly} />}
+        {step === "input" && <JobInput onSubmit={handleRun} draft={draft} onDraft={setDraft} />}
+        {step === "demo-intro" && demo && (
+          <DemoIntro demo={demo} onContinue={() => playDemo(demo)} />
+        )}
         {step === "loading" && (
           <LoadingState mode={mode} currentStep={currentStep} />
         )}
         {step === "results" && (
-          <Results result={result} job={job} onReset={reset} />
+          <Results result={result} job={job} onReset={reset} example={demo} />
         )}
       </main>
 
@@ -210,6 +219,10 @@ function MainApp() {
           rel="noopener noreferrer"
         >
           Presentation
+        </a>
+        <span>·</span>
+        <a href="/skill" className="hover:text-zinc-900 underline">
+          Get the skill
         </a>
         <span>·</span>
         <span>v{APP_VERSION}</span>

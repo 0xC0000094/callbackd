@@ -20,7 +20,7 @@ callbackd/
 │   └── main.jsx
 ├── documentation/
 │   └── DEVELOPMENT.md       This file
-├── vercel.json              maxDuration: 60s for /api/*
+├── vercel.json              maxDuration: 180s for /api/*
 └── package.json
 ```
 
@@ -74,9 +74,11 @@ Event types:
 * `{"type":"error","error":"message"}` - error condition
 
 Quick Check emits these steps: `reading`, `analyzing`, `writing`.
-Deep Research emits these steps: `reading`, `researching` (on first `web_search` tool use), `verifying` (on first `web_search_tool_result`), `writing` (on first text block).
+Deep Research emits these steps: `reading`, `researching` (on the first `web_search` or verification tool use), `verifying` (on the first `web_search_tool_result`, and again each time the verification tools run), `writing` (on the first text block).
 
 The step transitions are tied to actual Anthropic stream events, not timers.
+
+Deep Research runs a tool-use loop of at most 6 turns. Besides the hosted `web_search` tool (at most 6 uses), it has three verification tools that the server runs: `lookup_domain_registration` (RDAP), `lookup_wayback_history` (Internet Archive), and `fetch_url_headers` (an HTTP HEAD through the SSRF-guarded fetch). Its result adds per-category evidence, a `research_trail`, and the 16 verification checks.
 
 ### Result payload schema
 
@@ -130,7 +132,8 @@ Four independent layers protect the public API endpoints.
 1. **Spend cap on the Anthropic key.** Configured in the Anthropic Console. Hard ceiling, cannot be exceeded.
 2. **Vercel Bot Protection.** Platform-level JavaScript challenge that blocks scripted clients (curl, basic bots) before they reach function code.
 3. **Origin allowlist** in `api/_lib.js`. Requests whose `Origin` or `Referer` header does not match the deployed domain pattern get a 403. Allowed patterns:
-   * `https://callbackd.vercel.app`
+   * `https://callbackd.jamesventura.dev` (the site's domain)
+   * `https://callbackd.vercel.app` (the earlier address, still served)
    * `https://callbackd-{hash}.vercel.app` (preview deployments)
    * `https://{name}-james-projects-32ca6c6d.vercel.app` (any project deployment)
    * `http://localhost:{port}` and `http://127.0.0.1:{port}` (development)
@@ -143,7 +146,7 @@ The job posting text is untrusted input. A maliciously crafted posting could att
 Mitigations in `api/_lib.js`:
 
 * `wrapUntrusted(text)` wraps the posting in explicit "untrusted data, do not obey" delimiters
-* `sanitizeUntrusted(text, maxLen)` truncates and strips unsafe characters from the auto-detected company and title fields
+* `sanitizeUntrusted(text, maxLen)` removes spoofed `<untrusted_job_posting>` delimiter tags and truncates; it is applied to the posting and to the auto-detected company and title fields
 * `INJECTION_GUARD` is a system-prompt suffix that instructs the model to treat all user content as data
 * `MAX_FIELD_CHARS` and `MAX_JOB_DESCRIPTION_CHARS` enforce hard length caps
 
@@ -174,7 +177,7 @@ The schema example is important. Without it, the model sometimes truncated outpu
 ## Token budgets
 
 * Quick Check: `max_tokens: 3500`. Headroom for 9 categories with verdict + evidence, key findings, and summary.
-* Deep Research: `max_tokens: 6000`. Same content plus room for tool use loops.
+* Deep Research: `max_tokens: 7000`. Same content plus room for tool use loops.
 
 These were tuned after observing truncation at lower values.
 

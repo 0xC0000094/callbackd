@@ -20,12 +20,30 @@ function readHandoffFromHash() {
   return null;
 }
 
-export default function JobInput({ onSubmit }) {
-  const [url, setUrl] = useState("");
-  const [text, setText] = useState("");
+const EXAMPLES = "examples";
+
+export default function JobInput({ onSubmit, draft, onDraft }) {
+  const [url, setUrl] = useState(draft.url);
+  const [text, setText] = useState(draft.text);
   const [busy, setBusy] = useState(false);
   const [scrapeError, setScrapeError] = useState("");
   const [handoffNotice, setHandoffNotice] = useState("");
+  const [providers, setProviders] = useState([]);
+  const [provider, setProvider] = useState(EXAMPLES);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/providers", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { providers: [] }))
+      .then((data) => { if (!cancelled) setProviders(Array.isArray(data.providers) ? data.providers : []); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
+  const chosen = providers.find((p) => p.id === provider);
+
+  useEffect(() => {
+    onDraft({ url, text });
+  }, [url, text, onDraft]);
 
   useEffect(() => {
     const handoff = readHandoffFromHash();
@@ -59,6 +77,7 @@ export default function JobInput({ onSubmit }) {
           source: "text",
         },
         mode,
+        mode === "quick" ? chosen?.id : undefined,
       );
       return;
     }
@@ -80,6 +99,7 @@ export default function JobInput({ onSubmit }) {
             source: "url",
           },
           mode,
+          mode === "quick" ? chosen?.id : undefined,
         );
       } else {
         setScrapeError(
@@ -156,6 +176,30 @@ export default function JobInput({ onSubmit }) {
       {scrapeError && (
         <div className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-md p-3">
           {scrapeError}
+        </div>
+      )}
+
+      {providers.length > 0 && (
+        <div>
+          <label htmlFor="model-picker" className="block text-sm font-medium text-zinc-900 mb-1">
+            Model for Quick Check
+          </label>
+          <select
+            id="model-picker"
+            value={provider}
+            onChange={(e) => setProvider(e.target.value)}
+            className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900"
+          >
+            <option value={EXAMPLES}>Examples (no key)</option>
+            {providers.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.label}
+              </option>
+            ))}
+          </select>
+          <p className="text-xs text-zinc-500 mt-1">
+            {chosen ? chosen.dataNote : "Pick an example above; no model runs."}
+          </p>
         </div>
       )}
 

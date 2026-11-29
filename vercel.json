@@ -3,5 +3,6 @@
     "api/*.js": {
       "maxDuration": 180
     }
-  }
+  },
+  "cleanUrls": true
 }

@@ -2,7 +2,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import * as server from "../api/_lib.js";
-import * as client from "../src/launchGate.js";
 
 function fakeRes() {
   return {
@@ -18,13 +17,6 @@ function fakeRes() {
     },
   };
 }
-
-test("the splash and the API use the same launch time", () => {
-  assert.equal(client.LAUNCH_AT_ISO, server.LAUNCH_AT_ISO);
-  assert.equal(client.LAUNCH_AT_MS, server.LAUNCH_AT_MS);
-  assert.equal(client.isLaunched(server.LAUNCH_AT_MS - 1), false);
-  assert.equal(client.isLaunched(server.LAUNCH_AT_MS), true);
-});
 
 test("assertSafeUrl blocks loopback, private, metadata, and non-http targets", async () => {
   for (const url of [
@@ -72,3 +64,19 @@ test("assertAllowedOrigin accepts the site and rejects other origins", () => {
   assert.equal(server.assertAllowedOrigin({ headers: { origin: "https://evil.example" } }, bad), false);
   assert.equal(bad.statusCode, 403);
 });
+
+test("the API accepts the site's domain and its earlier address, and refuses look-alikes", () => {
+  const allowed = (origin, referer) => server.assertAllowedOrigin({ headers: { ...(origin ? { origin } : {}), ...(referer ? { referer } : {}) } }, fakeRes());
+  assert.equal(allowed("https://callbackd.jamesventura.dev"), true);
+  assert.equal(allowed(undefined, "https://callbackd.jamesventura.dev/skill"), true);
+  assert.equal(allowed("https://callbackd.vercel.app"), true);
+  for (const origin of [
+    "http://callbackd.jamesventura.dev",
+    "https://callbackd.jamesventura.dev.evil.example",
+    "https://evil.callbackd.jamesventura.dev",
+    "https://callbackdxjamesventura.dev",
+    "https://callbackd.jamesventura.dev:8443",
+    "https://jamesventura.dev",
+  ]) assert.equal(allowed(origin), false, origin);
+});
+

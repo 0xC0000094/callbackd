@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>callbackd report</title>
+<style>
+body{margin:0;background:#fafafa;color:#18181b;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e4e4e7;padding-bottom:12px;margin-bottom:20px}
+.brand{font-weight:700;font-size:20px}.mode{font-size:12px;text-transform:uppercase;letter-spacing:.05em;background:#f4f4f5;color:#52525b;padding:4px 8px;border-radius:6px}
+h1{font-size:20px;margin:0 0 16px}h2{font-size:15px;margin:0 0 10px}h3{font-size:13px;margin:14px 0 6px;color:#3f3f46}
+.hero,.card{background:#fff;border:1px solid #e4e4e7;border-radius:16px;padding:18px;margin-bottom:16px}
+.hero{display:flex;gap:14px;border-width:2px}.icon{flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#71717a}.verdict,.big{font-size:24px;font-weight:700}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.count{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:10px;text-align:center}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:8px 6px;border-top:1px solid #f4f4f5;font-size:14px}th{font-size:12px;color:#71717a}
+.evidence{font-size:13px;color:#52525b;margin-top:4px}.findings,.checks{margin:0;padding-left:18px}.findings li{margin-bottom:6px}.status{font-size:12px;color:#71717a}
+footer{margin-top:24px;font-size:12px;color:#a1a1aa;text-align:center}a{color:#0369a1}
+@media (max-width:520px){.counts{grid-template-columns:1fr}table,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:2px 0}tr{border-top:1px solid #f4f4f5;padding:8px 0}}
+</style>
+</head>
+<body>
+<main id="report"></main>
+<script type="application/json" id="callbackd-result">{{RESULT_JSON}}</script>
+<script>
+const RUBRIC = {"categories":[{"id":"company_legitimacy","label":"Company Legitimacy"},{"id":"size_claim_accuracy","label":"Size Claim Accuracy"},{"id":"role_coherence","label":"Role Coherence"},{"id":"keyword_believability","label":"Keyword Believability"},{"id":"remote_claim_validity","label":"Remote Claim Validity"},{"id":"salary_realism","label":"Salary Realism"},{"id":"effort_asymmetry","label":"Effort Asymmetry"},{"id":"compensation_red_flags","label":"Compensation Red Flags"},{"id":"posting_specificity","label":"Posting Specificity"}],"scores":[{"id":"green","label":"Green","color":"green"},{"id":"yellow","label":"Yellow","color":"amber"},{"id":"red","label":"Red","color":"red"}],"verdicts":[{"id":"likely_legitimate","label":"Likely Legitimate","icon":"✓","color":"green"},{"id":"needs_scrutiny","label":"Needs Scrutiny","icon":"!","color":"amber"},{"id":"high_risk","label":"High Risk","icon":"✕","color":"red"}],"arrangements":[{"id":"remote","label":"Remote"},{"id":"hybrid","label":"Hybrid"},{"id":"in_person","label":"In-person"},{"id":"unclear","label":"Unclear"}],"colors":{"green":"#10b981","amber":"#f59e0b","red":"#f43f5e","gray":"#d4d4d8"},"checkGroups":[{"group":"Identity & authorship"},{"group":"Posting provenance"},{"group":"Compensation reality"},{"group":"Company viability"}],"checkStatuses":[{"id":"clear","label":"Clear","color":"green"},{"id":"flag","label":"Flag","color":"red"},{"id":"inconclusive","label":"Inconclusive","color":"amber"},{"id":"skipped","label":"Not checked","color":"gray"}]};
+// The report renderer: a pure function from a callbackd result to the report's HTML body. The report template
+// embeds this file, and the tests run it in Node. RUBRIC is injected by the template.
+function renderReport(result, meta, RUBRIC) {
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const safeUrl = (u) => { try { const x = new URL(u); return x.protocol === "http:" || x.protocol === "https:" ? x.href : null; } catch { return null; } };
+  const byId = (list, id) => list.find((x) => x.id === id) || list[list.length - 1];
+  const verdict = byId(RUBRIC.verdicts, result.overall_verdict);
+  const arrangement = byId(RUBRIC.arrangements, result.work_arrangement);
+  const color = (name) => RUBRIC.colors[name] || RUBRIC.colors.gray;
+  const deep = result.mode === "deep_research";
+  const cats = RUBRIC.categories.map((c) => ({ ...c, r: (result.categories || {})[c.id] || {} }));
+  const count = (id) => cats.filter((c) => c.r.score === id).length;
+  const dot = (hex) => `<span class="dot" style="background:${hex}"></span>`;
+  const title = reportTitle(result, meta);
+  const parts = [];
+  parts.push(`<header><div class="brand">callbackd</div><div class="mode">${deep ? "Deep Research" : "Quick Check"}</div></header>`);
+  parts.push(`<h1>${esc(title)}</h1>`);
+  parts.push(`<section class="hero" style="border-color:${color(verdict.color)}"><div class="icon" style="background:${color(verdict.color)}">${esc(verdict.icon)}</div><div><div class="label">Legitimacy verdict</div><div class="verdict">${esc(verdict.label)}</div><p>${esc(result.summary)}</p></div></section>`);
+  parts.push(`<section class="card"><div class="label">Work arrangement</div><div class="big">${esc(arrangement.label)}</div><p>${esc(result.work_arrangement_note)}</p></section>`);
+  parts.push(`<section class="counts">${RUBRIC.scores.map((s) => `<div class="count">${dot(color(s.color))}<b>${count(s.id)}</b> ${esc(s.label)}</div>`).join("")}</section>`);
+  const findings = Array.isArray(result.key_findings) ? result.key_findings : [];
+  if (findings.length) parts.push(`<section class="card"><h2>Key findings</h2><ul class="findings">${findings.map((f) => `<li class="${esc(f.type)}">${esc(f.text)}</li>`).join("")}</ul></section>`);
+  parts.push(`<section class="card"><h2>Categories</h2><table><thead><tr><th>Category</th><th>Score</th><th>Verdict and evidence</th></tr></thead><tbody>${cats.map((c) => {
+    const s = RUBRIC.scores.find((x) => x.id === c.r.score);
+    return `<tr><td>${esc(c.label)}</td><td>${s ? `${dot(color(s.color))}${esc(s.label)}` : "Not scored"}</td><td>${esc(c.r.verdict)}${c.r.evidence ? `<div class="evidence">Evidence: ${esc(c.r.evidence)}</div>` : ""}</td></tr>`;
+  }).join("")}</tbody></table></section>`);
+  if (deep) {
+    const checks = Array.isArray(result.checks) ? result.checks : [];
+    parts.push(`<section class="card"><h2>Checks</h2>${RUBRIC.checkGroups.map((g) => {
+      const rows = checks.filter((c) => c.group === g.group);
+      if (!rows.length) return "";
+      return `<h3>${esc(g.group)}</h3><ul class="checks">${rows.map((c) => { const st = RUBRIC.checkStatuses.find((x) => x.id === c.status) || RUBRIC.checkStatuses[RUBRIC.checkStatuses.length - 1]; return `<li>${dot(color(st.color))}<b>${esc(c.signal)}</b> <span class="status">${esc(st.label)}</span><div class="evidence">${esc(c.detail)}</div></li>`; }).join("")}</ul>`;
+    }).join("")}</section>`);
+    const trail = Array.isArray(result.research_trail) ? result.research_trail : [];
+    if (trail.length) parts.push(`<section class="card"><h2>Research trail</h2>${trail.map((t) => `<h3>${esc(t.topic)}</h3><p>${esc(t.summary)}</p>${(t.queries || []).length ? `<div class="evidence">Searches: ${(t.queries || []).map(esc).join("; ")}</div>` : ""}${(t.sources || []).map(safeUrl).filter(Boolean).map((u) => `<div class="evidence"><a href="${esc(u)}" rel="noopener noreferrer">${esc(u)}</a></div>`).join("")}`).join("")}</section>`);
+    if (meta && meta.checksRan) parts.push(`<section class="card"><h2>Checks that ran</h2><p>${esc(meta.checksRan)}</p></section>`);
+  }
+  parts.push(`<footer>Made with the callbackd skill · <a href="https://callbackd.jamesventura.dev">callbackd.jamesventura.dev</a></footer>`);
+  return parts.join("\n");
+}
+
+// The report's name, also its file name. Control characters become a space; / \\ | become "-" between words and a
+// space next to spaces; : * ? " < > go. Each part is cut by UTF-8 bytes on whole characters (title 120, company 80),
+// so the name with ".html" stays under the 255-byte limit of Linux and macOS.
+function reportTitle(result, meta) {
+  const utf8 = new TextEncoder();
+  const cut = (s, maxBytes) => {
+    let out = "", bytes = 0;
+    for (const ch of s) {
+      const n = utf8.encode(ch).length;
+      if (bytes + n > maxBytes) break;
+      out += ch;
+      bytes += n;
+    }
+    return out;
+  };
+  const part = (s, fallback, maxBytes) => {
+    const clean = String(s || "")
+      .replace(/[\u0000-\u001f\u007f]/g, " ")
+      .replace(/\s*[\\/|]\s*/g, (m) => (/\s/.test(m) ? " " : "-"))
+      .replace(/[:*?"<>]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    return cut(clean, maxBytes).replace(/[ .]+$/, "") || fallback;
+  };
+  return `${meta.date} - ${part(result.posting_title, "Untitled", 120)} - ${part(result.posting_company, "Unknown", 80)}`;
+}
+
+const result = JSON.parse(document.getElementById("callbackd-result").textContent);
+const meta = { date: (result.report && result.report.date) || new Date().toISOString().slice(0, 10), checksRan: result.report && result.report.checks_ran };
+document.title = reportTitle(result, meta);
+document.getElementById("report").innerHTML = renderReport(result, meta, RUBRIC);
+</script>
+</body>
+</html>

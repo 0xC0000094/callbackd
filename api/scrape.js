@@ -1,15 +1,6 @@
 import * as cheerio from "cheerio";
-import { assertAllowedOrigin, assertLaunched, safeFetch } from "./_lib.js";
-
-const BLOCKED_DOMAINS = [
-  "linkedin.com",
-  "indeed.com",
-  "jobbank.gc.ca",
-  "glassdoor.com",
-  "glassdoor.ca",
-  "ziprecruiter.com",
-  "monster.com",
-];
+import { assertAllowedOrigin, safeFetch } from "./_lib.js";
+import { BLOCKED_JOB_BOARDS, JOB_BOARD_MESSAGE } from "../src/jobBoards.js";
 
 function getDomain(url) {
   try {
@@ -21,7 +12,7 @@ function getDomain(url) {
 
 function isBlocked(domain) {
   if (!domain) return false;
-  return BLOCKED_DOMAINS.some((b) => domain === b || domain.endsWith(`.${b}`));
+  return BLOCKED_JOB_BOARDS.some((b) => domain === b || domain.endsWith(`.${b}`));
 }
 
 function extractCompanyName($, domain) {
@@ -81,7 +72,6 @@ export default async function handler(req, res) {
   }
 
   if (!assertAllowedOrigin(req, res)) return;
-  if (!assertLaunched(res)) return;
 
   const { url } = req.body || {};
   if (!url || typeof url !== "string") {
@@ -99,8 +89,7 @@ export default async function handler(req, res) {
   if (isBlocked(domain)) {
     return res.status(200).json({
       success: false,
-      reason:
-        "We can't read job board URLs (LinkedIn, Indeed, Glassdoor, etc.). Paste the job posting text below instead.",
+      reason: JOB_BOARD_MESSAGE,
     });
   }
 

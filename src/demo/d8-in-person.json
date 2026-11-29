@@ -1,0 +1,95 @@
+{
+  "id": "d8-in-person",
+  "title": "Work arrangement: in person",
+  "input": {
+    "text": "Warehouse Shift Supervisor \u2014 Tallowmere Supply Co.\nLocation: On site, Columbus, Ohio warehouse (no remote option)\n\nTallowmere Supply Co. distributes restaurant equipment across the Midwest. You will lead\na team of 12 associates on the evening shift (2 pm - 10:30 pm, Monday to Friday).\n\nResponsibilities:\n- Plan the shift's picking and loading schedule\n- Train new associates on safety procedures and equipment\n- Report daily throughput and incidents to the operations manager\n\nRequirements:\n- 2+ years of warehouse experience, 1+ year leading a team\n- Forklift certification, or willingness to get it in the first 30 days\n\nPay: $24 - $28 per hour, plus a $1.50 evening shift differential, health insurance, and paid time off.\nApply in person or at https://jobs.tallowmere.example/shift-supervisor"
+  },
+  "result": {
+    "overall_verdict": "likely_legitimate",
+    "summary": "The posting is specific and coherent: a named company, a clear on-site location, defined shift hours, team size, concrete responsibilities and a realistic pay range with benefits. Minor uncertainties are the unverifiable company details and a placeholder-style application domain, but nothing suggests a scam or ghost job.",
+    "mode": "quick_check",
+    "posting_title": "Warehouse Shift Supervisor",
+    "posting_company": "Tallowmere Supply Co.",
+    "work_arrangement": "in_person",
+    "work_arrangement_note": "On site at a Columbus, Ohio warehouse with no remote option, evening shift 2 pm to 10:30 pm Monday to Friday.",
+    "key_findings": [
+      {
+        "type": "positive",
+        "text": "Pay is stated specifically as $24-$28/hour plus a $1.50 evening differential, health insurance and PTO, which is realistic for a warehouse supervisor in Columbus."
+      },
+      {
+        "type": "positive",
+        "text": "The posting gives concrete operational details: a team of 12 associates, a 2 pm-10:30 pm Monday-Friday shift, and daily reporting to the operations manager."
+      },
+      {
+        "type": "positive",
+        "text": "Requirements (2+ years warehouse experience, 1+ year leading a team, forklift certification or willingness to obtain it within 30 days) fit the role and level."
+      },
+      {
+        "type": "positive",
+        "text": "Responsibilities such as planning picking and loading schedules and training on safety procedures match the Shift Supervisor title."
+      },
+      {
+        "type": "neutral",
+        "text": "The company is described only as a Midwest restaurant equipment distributor, with no website, size, or founding details in the posting, so it can't be verified from the text alone."
+      },
+      {
+        "type": "neutral",
+        "text": "The application link uses a '.example' domain, which may be a placeholder or anonymized, though 'apply in person' offers a plausible alternative route."
+      }
+    ],
+    "categories": {
+      "company_legitimacy": {
+        "score": "yellow",
+        "verdict": "The company is named with a plausible business description but little verifiable detail is provided.",
+        "evidence": "'Tallowmere Supply Co. distributes restaurant equipment across the Midwest' with no website, address, or size; apply URL is on a '.example' domain."
+      },
+      "size_claim_accuracy": {
+        "score": "green",
+        "verdict": "The only size signal is a 12-person shift team, which is modest and consistent with a regional distributor.",
+        "evidence": "'lead a team of 12 associates on the evening shift' and 'across the Midwest' with no inflated claims."
+      },
+      "role_coherence": {
+        "score": "green",
+        "verdict": "Title and duties align well for a shift supervisor role.",
+        "evidence": "Plan picking/loading schedule, train associates on safety, report throughput and incidents to the operations manager."
+      },
+      "keyword_believability": {
+        "score": "green",
+        "verdict": "Requirements are realistic and consistent for a mid-level warehouse leadership role.",
+        "evidence": "'2+ years of warehouse experience, 1+ year leading a team'; 'Forklift certification, or willingness to get it in the first 30 days'."
+      },
+      "remote_claim_validity": {
+        "score": "green",
+        "verdict": "No remote claim is made; the on-site requirement is stated plainly.",
+        "evidence": "'On site, Columbus, Ohio warehouse (no remote option)'."
+      },
+      "salary_realism": {
+        "score": "green",
+        "verdict": "Specific hourly range that is in line with market rates for warehouse supervisors in Ohio.",
+        "evidence": "'$24 - $28 per hour, plus a $1.50 evening shift differential'."
+      },
+      "effort_asymmetry": {
+        "score": "green",
+        "verdict": "Application process is low-friction and appropriate for an hourly supervisory role.",
+        "evidence": "'Apply in person or at https://jobs.tallowmere.example/shift-supervisor' with no assessments or extra requirements."
+      },
+      "compensation_red_flags": {
+        "score": "green",
+        "verdict": "Standard hourly pay with benefits and no commission-only, unpaid trial, or vague pay structures.",
+        "evidence": "Hourly wage, shift differential, health insurance and paid time off are listed."
+      },
+      "posting_specificity": {
+        "score": "green",
+        "verdict": "The posting is concrete and detailed rather than generic filler.",
+        "evidence": "Specific shift hours (2 pm-10:30 pm, Mon-Fri), team size of 12, location, and named reporting line to the operations manager."
+      }
+    }
+  },
+  "made": {
+    "date": "2026-11-29",
+    "method": "a real run of the website's Quick Check prompts",
+    "simulated": [],
+    "model": "claude-sonnet-5-5"
+  }
+}

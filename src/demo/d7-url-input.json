@@ -1,0 +1,20 @@
+{
+  "id": "d7-url-input",
+  "title": "URL input: read a posting from a careers page",
+  "result_of": "d1-quick-legitimate",
+  "url": "https://careers.brindlecote.example/jobs/senior-backend-engineer",
+  "scrape": {
+    "success": true,
+    "company": "Brindlecote",
+    "domain": "careers.brindlecote.example",
+    "title": "Senior Backend Engineer",
+    "description": "Senior Backend Engineer — Brindlecote\nLocation: Remote (US time zones)\n\nWe're hiring a Senior Backend Engineer to work on our payments API. You'll design\nand operate high-throughput services in Go and Ruby, own reliability for billing\nsystems, and collaborate with product teams on new payment features.\n\nRequirements:\n- 5+ years building distributed backend systems in production\n- Strong experience with relational databases and API design\n- Familiarity with payment systems is a plus\n\nCompensation: $185,000–$240,000 base plus equity and benefits. We offer health,\ndental, 401(k) matching, and a remote work stipend. Brindlecote is an equal opportunity\nemployer.\n\nApply at https://careers.brindlecote.example/jobs with your resume."
+  },
+  "made": {
+    "date": "2026-11-29",
+    "method": "the d1-quick-legitimate result, with a saved page read",
+    "simulated": [
+      "the page read: the careers page is fictional, so it was not fetched"
+    ]
+  }
+}

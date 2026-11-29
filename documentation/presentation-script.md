@@ -1,6 +1,6 @@
 # Callbackd — Presentation deck content
 
-Plain-text mirror of the slides in `public/presentation/index.html`. Useful as a script during the demo, for sharing with non-presenting reviewers, or as a backup if the deck ever fails to load.
+Plain-text script of an earlier 11-slide version of the deck. The live deck in `public/presentation/index.html` has 13 slides with different content, so check it before you present. Useful as a script during the demo, for sharing with non-presenting reviewers, or as a backup if the deck ever fails to load.
 
 ---
 
@@ -81,9 +81,9 @@ Every report classifies the work arrangement as a peer signal to the legitimacy 
 
 ## Slide 7 — Live demo
 
-[QR code → https://callbackd.vercel.app/]
+[QR code → https://callbackd.jamesventura.dev/]
 
-callbackd.vercel.app →
+callbackd.jamesventura.dev →
 
 Three postings to show: a real careers page, a subtle ghost job, and an obvious scam.
 
@@ -130,7 +130,7 @@ Every outcome submitted makes the next recommendation smarter.
 
 Questions?
 
-- **Live demo** — callbackd.vercel.app
+- **Live demo** — callbackd.jamesventura.dev
 - **Source** — github.com/0xC0000094/callbackd
 - **James Ventura** — linkedin.com/in/james--ventura
 
