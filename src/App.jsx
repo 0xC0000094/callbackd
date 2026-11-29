@@ -3,6 +3,7 @@ import JobInput from "./components/JobInput.jsx";
 import LoadingState from "./components/LoadingState.jsx";
 import Results from "./components/Results.jsx";
 import ComingSoon from "./components/ComingSoon.jsx";
+import { APP_VERSION } from "./version.js";
 
 export default function App() {
   // Server-authoritative gate. We ignore the local clock entirely — a
@@ -210,6 +211,8 @@ function MainApp() {
         >
           Presentation
         </a>
+        <span>·</span>
+        <span>v{APP_VERSION}</span>
       </footer>
     </div>
   );

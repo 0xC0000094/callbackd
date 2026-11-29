@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { LAUNCH_AT_MS } from "../launchGate.js";
+import { APP_VERSION } from "../version.js";
 
 function pad(n) {
   return String(n).padStart(2, "0");
@@ -110,6 +111,7 @@ export default function ComingSoon({ serverInfo }) {
         )}
 
         <div className="text-xs text-zinc-500">{launchStr}</div>
+        <div className="text-xs text-zinc-400 mt-6">v{APP_VERSION}</div>
       </div>
     </div>
   );
