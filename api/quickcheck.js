@@ -1,5 +1,13 @@
 import { ARRANGEMENTS, CATEGORIES, VERDICTS, categoryMeanings, categorySchema, oneOf } from "../src/rubric.js";
-import { availableProviders, callProvider } from "./_providers.js";
+import { CALL_TIMEOUT_MS, ProviderError, availableProviders, callProvider, evalChoice, quickCheckRoute } from "./_providers.js";
+
+// A provider's free limit was reached (HTTP 429); the page points to the examples.
+export const LIMIT_MESSAGE = "Today's free checks have run out. Want to keep going? Use your own AI subscription: download the skill here.";
+
+// One log line per provider call: the provider, the outcome, and the HTTP status. Never the posting or a key.
+export function logProviderCall(provider, outcome, status = null, model = null) {
+  console.log(JSON.stringify({ event: "quickcheck_provider", provider, ...(model ? { model } : {}), outcome, status }));
+}
 import Anthropic from "@anthropic-ai/sdk";
 import {
   assertAllowedOrigin,
@@ -9,6 +17,7 @@ import {
   INJECTION_GUARD,
   MAX_FIELD_CHARS,
   MAX_JOB_DESCRIPTION_CHARS,
+  assertHuman,
 } from "./_lib.js";
 
 const MODEL = "claude-sonnet-4-6";
@@ -76,13 +85,15 @@ function extractJsonObject(text) {
 }
 
 export default async function handler(req, res) {
+  // A monotonic clock: the wall clock can jump (an NTP or host sync), and a jump would move the chain's deadline (#94).
+  const startedAt = performance.now();
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
   if (!assertAllowedOrigin(req, res)) return;
 
-  const { jobDescription, company, title, provider } = req.body || {};
+  const { jobDescription, company, title, provider, model } = req.body || {};
   if (!jobDescription || typeof jobDescription !== "string") {
     return res.status(400).json({ error: "Missing jobDescription" });
   }
@@ -90,9 +101,19 @@ export default async function handler(req, res) {
     return res.status(413).json({ error: "Job description too long" });
   }
 
-  if (provider) return runWithProvider(req, res, provider, { jobDescription, company, title });
+  if (provider) {
+    if (!(await assertHuman(req, res))) return;
+    return runWithProvider(req, res, provider, { jobDescription, company, title }, model);
+  }
 
+  // The route comes from quickCheckRoute, the same function that GET /api/providers (the fine print) uses.
+  const route = quickCheckRoute(req);
+  if (route.kind === "chain") {
+    if (!(await assertHuman(req, res))) return;
+    return runChain(res, route.providers, { jobDescription, company, title }, startedAt);
+  }
   if (!assertLiveMode(res)) return;
+  if (!(await assertHuman(req, res))) return;
 
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache, no-transform");
@@ -181,20 +202,10 @@ export function followsRubric(r) {
   );
 }
 
-async function runWithProvider(req, res, provider, posting) {
-  const chosen = availableProviders(req).find((p) => p.id === provider);
-  if (!chosen) return res.status(403).json({ error: "That model is not available here. Try another one or an example." });
-
-  res.setHeader("Content-Type", "text/event-stream");
-  res.setHeader("Cache-Control", "no-cache, no-transform");
-  if (typeof res.flushHeaders === "function") res.flushHeaders();
-  const send = (payload) => res.write(`data: ${JSON.stringify(payload)}\n\n`);
-
-  send({ type: "step", step: "reading" });
+// One provider call: the rubric result, or the kind of failure (logged either way, with no posting and no key).
+async function tryProvider(chosen, posting, timeoutMs) {
   try {
-    send({ type: "step", step: "analyzing" });
-    const text = await callProvider(provider, { system: SYSTEM_PROMPT, user: buildUserPrompt(posting) });
-    send({ type: "step", step: "writing" });
+    const text = await callProvider(chosen.id, { system: SYSTEM_PROMPT, user: buildUserPrompt(posting) }, process.env, chosen.model, timeoutMs);
     let parsed;
     try {
       parsed = extractJsonObject(text);
@@ -202,15 +213,74 @@ async function runWithProvider(req, res, provider, posting) {
       parsed = null;
     }
     if (!followsRubric(parsed)) {
-      send({ type: "error", error: "The model's answer did not follow the rubric. Try again or pick another model." });
-      return res.end();
+      logProviderCall(chosen.id, "rubric", null, chosen.model);
+      return { failure: "rubric" };
     }
+    logProviderCall(chosen.id, "ok", null, chosen.model);
     parsed.mode = "quick_check";
     parsed.provider = { id: chosen.id, label: chosen.label, model: chosen.model };
-    send({ type: "result", result: parsed });
-  } catch {
-    send({ type: "error", error: `${chosen.label} could not be reached. Try again or pick another model.` });
+    return { result: parsed };
+  } catch (e) {
+    const status = e instanceof ProviderError ? e.status : null;
+    const kind = e instanceof ProviderError ? e.kind : "error";
+    logProviderCall(chosen.id, kind, status, chosen.model);
+    return { failure: kind };
   }
+}
+
+function openStream(res) {
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-Control", "no-cache, no-transform");
+  if (typeof res.flushHeaders === "function") res.flushHeaders();
+  return (payload) => res.write(`data: ${JSON.stringify(payload)}\n\n`);
+}
+
+// Which provider and model actually served this check (no key), so an eval can see a model it did not ask for.
+const resultEvent = (chosen, result) => ({ type: "result", result, served: { provider: chosen.id, model: chosen.model } });
+
+// The fallback chain (#318): each provider in order; any failure (limit, refused, server, unreachable, an answer off
+// the rubric) moves on to the next one. When every provider fails, the page shows the owner's run-out note.
+// The chain's deadline (#363): it stops 150 s after the request started (below maxDuration 180 s, with the bot check
+// included), and each call gets at most the time that is left. Tests shorten these limits.
+export const CHAIN_LIMITS = { deadlineMs: 150000, callMs: CALL_TIMEOUT_MS, minCallMs: 3000 };
+
+async function runChain(res, chain, posting, startedAt) {
+  const deadline = startedAt + CHAIN_LIMITS.deadlineMs;
+  const send = openStream(res);
+  send({ type: "step", step: "reading" });
+  send({ type: "step", step: "analyzing" });
+  for (const chosen of chain) {
+    // Whole milliseconds: AbortSignal.timeout() refuses a fraction, and performance.now() gives fractions.
+    const left = Math.floor(deadline - performance.now());
+    if (left < CHAIN_LIMITS.minCallMs) {
+      logProviderCall(chosen.id, "deadline", null, chosen.model);
+      break;
+    }
+    const outcome = await tryProvider(chosen, posting, Math.min(CHAIN_LIMITS.callMs, left));
+    if (outcome.result) {
+      send({ type: "step", step: "writing" });
+      send(resultEvent(chosen, outcome.result));
+      return res.end();
+    }
+  }
+  send({ type: "error", limit: true, error: LIMIT_MESSAGE });
+  res.end();
+}
+
+// One named provider (the model list on the page, or an eval), with no fallback.
+async function runWithProvider(req, res, provider, posting, model) {
+  const chosen = evalChoice(req, provider, model) || availableProviders(req).find((p) => p.id === provider);
+  if (!chosen) return res.status(403).json({ error: "That model is not available here. Try another one or an example." });
+  const send = openStream(res);
+  send({ type: "step", step: "reading" });
+  send({ type: "step", step: "analyzing" });
+  const outcome = await tryProvider(chosen, posting);
+  if (outcome.result) {
+    send({ type: "step", step: "writing" });
+    send(resultEvent(chosen, outcome.result));
+  } else if (outcome.failure === "limit") send({ type: "error", limit: true, error: LIMIT_MESSAGE });
+  else if (outcome.failure === "rubric") send({ type: "error", error: "The model's answer did not follow the rubric. Try again or pick another model." });
+  else send({ type: "error", error: `${chosen.label} could not be reached. Try again or pick another model.` });
   res.end();
 }
 

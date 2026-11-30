@@ -1,11 +1,11 @@
 ---
 name: callbackd
-description: Checks if a job posting is legitimate. Scores nine categories green, yellow, or red and gives a verdict, like callbackd.jamesventura.dev. Use when asked whether a job posting is real.
+description: Deep Research on a job posting: web search, domain checks, and nine categories scored green, yellow, or red with a verdict, as on callbackd.jamesventura.dev. Use when asked if a job posting is real.
 ---
 
 # callbackd
 
-callbackd checks whether a job posting is legitimate. It uses the same rubric, scores, and verdicts as the callbackd website. It needs no API key: your own Claude plan runs it.
+callbackd checks whether a job posting is legitimate with Deep Research: a web search on the company and three lookups on its domain. It uses the same rubric, scores, and verdicts as the callbackd website. It needs no API key: your own Claude plan runs it. For a quick check of the posting text only, use the website, https://callbackd.jamesventura.dev.
 
 ## Rules
 
@@ -15,20 +15,21 @@ callbackd checks whether a job posting is legitimate. It uses the same rubric, s
 
 ## Steps
 
-1. Get the posting text. The user can paste it or attach a file. If the user gives a URL and you can fetch web pages, read the posting from it. LinkedIn, Indeed, Glassdoor, Job Bank, ZipRecruiter, and Monster block reading: ask the user to paste the text instead.
-2. Choose the mode:
-   - **Quick Check** (the default): reads the posting only. Follow `reference/quick-check.md`.
-   - **Deep Research**: when the user asks for it and you can search the web. Follow `reference/deep-research.md` and the section "Deep Research lookups" below. If you cannot search the web here, say that Deep Research is not available, and offer a Quick Check instead. Do not give a weaker report under the Deep Research name.
-3. Follow the chosen file's system instructions and task as written, with the posting in place of {{POSTING_TEXT}}. Produce the JSON result that it describes.
-4. Check the result against `reference/rubric.md`: all nine categories, and only the listed ids for scores, verdicts, and work arrangements.
-5. Make the report from `reference/report-template.html`:
-   - Add a `report` field to the JSON result: `"report": { "date": "<today as YYYY-MM-DD>" }`. For Deep Research, also add `"checks_ran"`: one sentence on which checks ran and which could not run here.
-   - Write every `<` in the JSON as `\u003c`. Then replace `{{RESULT_JSON}}` in the template with the JSON. Change nothing else in the template.
+1. Where you can run commands, first run `pwd` and note the folder: the user's starting folder. Reports go there, never into the skill's own folder.
+2. Get the posting text. The user can paste it or attach a file. If the user gives a URL and you can fetch web pages, read the posting from it. LinkedIn, Indeed, Glassdoor, Job Bank, ZipRecruiter, and Monster block reading: ask the user to paste the text instead.
+3. Check that you can search the web here. If you cannot, say that this skill needs web search, and point to the website's Quick Check, https://callbackd.jamesventura.dev. Do not give a weaker report under the Deep Research name.
+4. Follow `reference/deep-research.md` and the section "Deep Research lookups" below: its system instructions and task as written, with the posting in place of {{POSTING_TEXT}}. Produce the JSON result that it describes.
+5. Check the result against `reference/rubric.md`: all nine categories, and only the listed ids for scores, verdicts, and work arrangements.
+6. Make the report from `reference/report-template.html`:
+   - Add a `report` field to the JSON result: `"report": { "date": "<today as YYYY-MM-DD>", "checks_ran": "<one sentence>" }`. The sentence says which checks ran and which could not run here.
    - The report's name is `<date> - <job title> - <company>`, for example `2026-11-29 - Senior Backend Engineer - Example Co`.
    - In the job title and the company: turn control characters into a space; turn `/`, `\`, and `|` into `-` between words and into a space when spaces are around them; remove `:`, `*`, `?`, `"`, `<`, and `>`; collapse runs of spaces; cut the job title to 120 bytes and the company to 80 bytes (UTF-8, never inside a character); and remove spaces and dots at the end. For example, "Dev/Ops: Lead" at "A<B>C" gives `2026-11-29 - Dev-Ops Lead - ABC`.
-   - On claude.ai and in Cowork: make the filled template an HTML artifact with that name.
-   - In Claude Code: save it as `<name>.html` in the current folder, and give the user its path to open in a browser.
-6. In your reply, give the verdict, the work arrangement, and the two or three findings that matter most. The report has the rest.
+   - Where you can run scripts (Claude Code, and claude.ai or Cowork with code execution): save the JSON result as `<name>.json` in the user's starting folder and run `node scripts/fill-report.mjs --out "<the starting folder>" "<the starting folder>/<name>.json" "<name>.html"`. It fills the template and writes the report into that folder; do not retype the template. On claude.ai and in Cowork, run it without `--out` and the file name: it prints the filled report, for the artifact. If it refuses a folder, use its printed report instead, for the artifact or the html code block.
+   - Only where you cannot run scripts: write every `<` in the JSON as `\u003c`. Then replace `{{RESULT_JSON}}` in the template with the JSON. Change nothing else in the template.
+   - On claude.ai and in Cowork: make the filled report an HTML artifact with that name, or give the user the file that the script wrote.
+   - In Claude Code: always save it as `<name>.html` in the user's starting folder, and give the user its full path in one piece, `<the starting folder>/<name>.html`, to open in a browser.
+   - If you cannot save a file, say so plainly, and give the filled report as one ```html code block for the user to save and open.
+7. In your reply, give the verdict, the work arrangement, and the two or three findings that matter most. The report has the rest.
 
 ## Deep Research lookups
 

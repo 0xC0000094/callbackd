@@ -114,3 +114,41 @@ test("the page's real verdict, score, and check colors equal the skill's colors,
     }
   }
 });
+
+test("the skill does Deep Research only, and points to the website for a quick check (#304)", async () => {
+  const { skillFiles } = await import("../scripts/skill-files.mjs");
+  const { readFileSync, existsSync } = await import("node:fs");
+  assert.deepEqual(Object.keys(skillFiles()).sort(), ["reference/deep-research.md", "reference/report-template.html", "reference/rubric.md"]);
+  assert.equal(existsSync(new URL("../skill/callbackd/reference/quick-check.md", import.meta.url)), false);
+  const skill = readFileSync(new URL("../skill/callbackd/SKILL.md", import.meta.url), "utf8");
+  assert.ok(!skill.includes("quick-check.md"), "SKILL.md names no Quick Check file");
+  assert.match(skill, /^description: Deep Research/m);
+  assert.match(skill, /If you cannot, say that this skill needs web search, and point to the website's Quick Check, https:\/\/callbackd\.jamesventura\.dev\./);
+});
+
+test("the Other models prompt is generated from the rubric and the website's Deep Research prompts, and has not drifted", async () => {
+  const { otherModelsPrompt } = await import("../scripts/skill-files.mjs");
+  const deep = await import("../api/deepresearch.js");
+  const { CATEGORIES, VERDICTS } = await import("../src/rubric.js");
+  const onDisk = readFileSync(new URL("../public/callbackd-prompt.md", import.meta.url), "utf8");
+  assert.equal(onDisk, otherModelsPrompt(), "public/callbackd-prompt.md is out of date: run node scripts/build-skill-refs.mjs");
+  // The prompt rewrites the website's "JSON only" sentences (#406); every other part of the system prompt is word for word.
+  const jsonOnly = "Always respond in valid JSON matching the exact schema provided. No markdown, no explanation outside the JSON.";
+  assert.ok(deep.SYSTEM_PROMPT.includes(jsonOnly));
+  for (const piece of deep.SYSTEM_PROMPT.split(jsonOnly)) assert.ok(onDisk.includes(piece), "the website's Deep Research system prompt");
+  for (const c of CATEGORIES) assert.ok(onDisk.includes(`\`${c.id}\``), c.id);
+  for (const v of VERDICTS) assert.ok(onDisk.includes(`\`${v.id}\``), v.id);
+  const page = readFileSync(new URL("../src/SkillPage.jsx", import.meta.url), "utf8");
+  assert.match(page, /prompt: "\/callbackd-prompt\.md"/);
+  assert.match(page, /<a href=\{LINKS\.prompt\} download/);
+});
+
+test("SKILL.md: in Claude Code the report is always saved with its path; without a file it says so and gives the HTML (#426)", () => {
+  const skill = readFileSync(new URL("../skill/callbackd/SKILL.md", import.meta.url), "utf8");
+  assert.match(skill, /first run `pwd` and note the folder: the user's starting folder/);
+  assert.match(skill, /node scripts\/fill-report\.mjs --out "<the starting folder>"/);
+  assert.match(skill, /On claude\.ai and in Cowork, run it without `--out` and the file name: it prints the filled report/);
+  assert.doesNotMatch(skill, /temporary folder/);
+  assert.match(skill, /In Claude Code: always save it as `<name>\.html` in the user's starting folder, and give the user its full path in one piece/);
+  assert.match(skill, /If you cannot save a file, say so plainly, and give the filled report as one ```html code block/);
+});

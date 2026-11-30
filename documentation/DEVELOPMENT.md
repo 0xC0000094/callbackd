@@ -127,7 +127,7 @@ Vercel buffers responses by default in some configurations. The endpoints set `X
 
 ## Security stack
 
-Four independent layers protect the public API endpoints.
+Five independent layers protect the public API endpoints.
 
 1. **Spend cap on the Anthropic key.** Configured in the Anthropic Console. Hard ceiling, cannot be exceeded.
 2. **Vercel Bot Protection.** Platform-level JavaScript challenge that blocks scripted clients (curl, basic bots) before they reach function code.
@@ -137,7 +137,8 @@ Four independent layers protect the public API endpoints.
    * `https://callbackd-{hash}.vercel.app` (preview deployments)
    * `https://{name}-james-projects-32ca6c6d.vercel.app` (any project deployment)
    * `http://localhost:{port}` and `http://127.0.0.1:{port}` (development)
-4. **Vercel WAF rate limit** on `/api/*`. 10 requests per minute per IP, configured in the Vercel Firewall dashboard.
+4. **Vercel WAF rate limit** on `/api/quickcheck`: one rule (the Hobby limit), configured in the Vercel Firewall dashboard. A limited request gets 429, and the page shows the run-out note.
+5. **Cloudflare Turnstile.** The server checks the page's token with Cloudflare's siteverify before any model call (`assertHuman` in `api/_lib.js`). It needs `VITE_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`. Without the secret, there is no check.
 
 ## Prompt injection hardening
 

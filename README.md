@@ -82,7 +82,7 @@ LinkedIn, Indeed, Glassdoor, Job Bank, ZipRecruiter, and Monster URLs are not su
 
 ## The callbackd skill
 
-Run the same check in your own Claude (claude.ai, Claude Code, or Cowork), with no API key: download `callbackd-skill.zip` from the [latest release](https://github.com/0xC0000094/callbackd/releases/latest), then follow the steps for your platform at https://callbackd.jamesventura.dev/skill.
+Run Deep Research in your own Claude (claude.ai, Claude Code, or Cowork), with no API key: download `callbackd-skill.zip` from the [latest release](https://github.com/0xC0000094/callbackd/releases/latest), then follow the steps for your platform at https://callbackd.jamesventura.dev/skill.
 
 ## Browser extension
 

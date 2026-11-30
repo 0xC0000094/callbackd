@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { skillFiles } from "./skill-files.mjs";
+import { otherModelsPrompt, skillFiles } from "./skill-files.mjs";
 
 const root = new URL("../skill/callbackd/", import.meta.url).pathname;
 for (const [path, text] of Object.entries(skillFiles())) {
@@ -8,3 +8,6 @@ for (const [path, text] of Object.entries(skillFiles())) {
   writeFileSync(root + path, text);
 }
 console.log(`wrote ${Object.keys(skillFiles()).length} skill reference files`);
+// The Other models prompt, served by the site at /callbackd-prompt.md.
+writeFileSync(new URL("../public/callbackd-prompt.md", import.meta.url), otherModelsPrompt());
+console.log("wrote public/callbackd-prompt.md");

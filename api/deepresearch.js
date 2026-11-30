@@ -10,6 +10,7 @@ import {
   INJECTION_GUARD,
   MAX_FIELD_CHARS,
   MAX_JOB_DESCRIPTION_CHARS,
+  assertHuman,
 } from "./_lib.js";
 
 const MODEL = "claude-sonnet-4-6";
@@ -319,6 +320,7 @@ export default async function handler(req, res) {
   }
 
   if (!assertLiveMode(res)) return;
+  if (!(await assertHuman(req, res))) return;
 
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache, no-transform");

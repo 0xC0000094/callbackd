@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { TURNSTILE_SITE_KEY, mountTurnstile } from "../turnstile.js";
+import { finePrint } from "../finePrint.js";
 
 function readHandoffFromHash() {
   if (typeof window === "undefined") return null;
@@ -20,26 +22,44 @@ function readHandoffFromHash() {
   return null;
 }
 
-const EXAMPLES = "examples";
 
-export default function JobInput({ onSubmit, draft, onDraft }) {
+export const SKILL_OFFER = "Use your own AI subscription?";
+export const SKILL_LINK = "Download the skill here";
+
+export default function JobInput({ onSubmit, draft, onDraft, onDeepExample }) {
   const [url, setUrl] = useState(draft.url);
   const [text, setText] = useState(draft.text);
   const [busy, setBusy] = useState(false);
   const [scrapeError, setScrapeError] = useState("");
   const [handoffNotice, setHandoffNotice] = useState("");
   const [providers, setProviders] = useState([]);
-  const [provider, setProvider] = useState(EXAMPLES);
+  const [deepLive, setDeepLive] = useState(false);
+  const [deepNote, setDeepNote] = useState(false);
+  const [humanToken, setHumanToken] = useState("");
+  const widget = useRef(null);
+  const resetWidget = useRef(() => {});
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !widget.current) return;
+    let cancelled = false;
+    mountTurnstile(widget.current, (t) => { if (!cancelled) setHumanToken(t); })
+      .then((reset) => { resetWidget.current = reset; })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
     fetch("/api/providers", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : { providers: [] }))
-      .then((data) => { if (!cancelled) setProviders(Array.isArray(data.providers) ? data.providers : []); })
+      .then((data) => {
+        if (cancelled) return;
+        setProviders(Array.isArray(data.providers) ? data.providers : []);
+        setDeepLive(data.deepResearch === true);
+      })
       .catch(() => {});
     return () => { cancelled = true; };
   }, []);
-  const chosen = providers.find((p) => p.id === provider);
 
   useEffect(() => {
     onDraft({ url, text });
@@ -62,10 +82,14 @@ export default function JobInput({ onSubmit, draft, onDraft }) {
 
   const hasUrl = url.trim().length > 0;
   const hasText = text.trim().length >= 100;
-  const canSubmit = hasUrl || hasText;
+  const canSubmit = (hasUrl || hasText) && (!TURNSTILE_SITE_KEY || Boolean(humanToken));
 
   async function handleRun(mode) {
     setScrapeError("");
+    if (mode === "deep" && !deepLive) {
+      setDeepNote(true);
+      return;
+    }
     if (!canSubmit || busy) return;
 
     if (hasText) {
@@ -77,8 +101,10 @@ export default function JobInput({ onSubmit, draft, onDraft }) {
           source: "text",
         },
         mode,
-        mode === "quick" ? chosen?.id : undefined,
+        undefined,
+        humanToken,
       );
+      resetWidget.current();
       return;
     }
 
@@ -99,8 +125,10 @@ export default function JobInput({ onSubmit, draft, onDraft }) {
             source: "url",
           },
           mode,
-          mode === "quick" ? chosen?.id : undefined,
+          undefined,
+          humanToken,
         );
+        resetWidget.current();
       } else {
         setScrapeError(
           data.reason ||
@@ -179,29 +207,8 @@ export default function JobInput({ onSubmit, draft, onDraft }) {
         </div>
       )}
 
-      {providers.length > 0 && (
-        <div>
-          <label htmlFor="model-picker" className="block text-sm font-medium text-zinc-900 mb-1">
-            Model for Quick Check
-          </label>
-          <select
-            id="model-picker"
-            value={provider}
-            onChange={(e) => setProvider(e.target.value)}
-            className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900"
-          >
-            <option value={EXAMPLES}>Examples (no key)</option>
-            {providers.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label}
-              </option>
-            ))}
-          </select>
-          <p className="text-xs text-zinc-500 mt-1">
-            {chosen ? chosen.dataNote : "Pick an example above; no model runs."}
-          </p>
-        </div>
-      )}
+
+      {TURNSTILE_SITE_KEY && <div ref={widget} className="flex justify-center" />}
 
       <div className="grid sm:grid-cols-2 gap-3">
         <button
@@ -222,7 +229,7 @@ export default function JobInput({ onSubmit, draft, onDraft }) {
         <button
           type="button"
           onClick={() => handleRun("deep")}
-          disabled={!canSubmit || busy}
+          disabled={deepLive ? !canSubmit || busy : busy}
           className="group flex flex-col items-start text-left p-4 rounded-lg border border-zinc-900 bg-zinc-900 text-white hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed transition relative"
         >
           <div className="absolute top-3 right-3 text-[10px] uppercase tracking-wide bg-white/15 px-2 py-0.5 rounded-full">
@@ -233,13 +240,42 @@ export default function JobInput({ onSubmit, draft, onDraft }) {
             <span className="font-semibold">Deep Research</span>
           </div>
           <span className="text-xs text-zinc-300">
-            Verified — we look up the company and check their claims
+            {deepLive
+              ? "Verified — we look up the company and check their claims"
+              : "In your own AI subscription, with the skill"}
           </span>
         </button>
       </div>
 
+      {deepNote && !deepLive && (
+        <div role="status" className="text-sm text-sky-900 bg-sky-50 border border-sky-200 rounded-md p-3">
+          <p>
+            {SKILL_OFFER}{" "}
+            <a href="/skill" className="font-medium underline">{SKILL_LINK}</a>
+            . Or{" "}
+            <button type="button" onClick={onDeepExample} className="font-medium underline">
+              see a Deep Research example
+            </button>
+            .
+          </p>
+        </div>
+      )}
+
+      {providers.length > 0 && (
+        <p className="text-xs text-zinc-500" data-testid="fine-print">
+          {finePrint(providers)}
+        </p>
+      )}
+
       {busy && (
         <p className="text-center text-sm text-zinc-500">Reading the URL…</p>
+      )}
+
+      {!deepNote && (
+        <p className="text-sm text-center text-zinc-600">
+          {SKILL_OFFER}{" "}
+          <a href="/skill" className="font-medium text-zinc-900 underline">{SKILL_LINK}</a>
+        </p>
       )}
 
       <p className="text-xs text-center text-zinc-400">

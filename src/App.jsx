@@ -3,6 +3,7 @@ import JobInput from "./components/JobInput.jsx";
 import LoadingState from "./components/LoadingState.jsx";
 import Results from "./components/Results.jsx";
 import DemoPicker, { DemoIntro } from "./components/DemoPicker.jsx";
+import { DEMOS } from "./demo/index.js";
 import { APP_VERSION } from "./version.js";
 
 
@@ -21,6 +22,8 @@ export default function App() {
   const [demo, setDemo] = useState(null);
   const [demoOnly, setDemoOnly] = useState(false);
   const [draft, setDraft] = useState(EMPTY_DRAFT);
+  const [limitReached, setLimitReached] = useState(false);
+  const [botRefused, setBotRefused] = useState(false);
   const run = useRef(0);
 
   function startDemo(d) {
@@ -46,13 +49,15 @@ export default function App() {
     setStep("results");
   }
 
-  async function handleRun(j, m, provider) {
+  async function handleRun(j, m, provider, turnstileToken) {
     setDemo(null);
     setJob(j);
     setMode(m);
     setCurrentStep("reading");
     setStep("loading");
     setError("");
+    setLimitReached(false);
+    setBotRefused(false);
 
     const endpoint = m === "deep" ? "/api/deepresearch" : "/api/quickcheck";
 
@@ -65,6 +70,7 @@ export default function App() {
           company: j.company,
           title: j.title,
           ...(provider ? { provider } : {}),
+          ...(turnstileToken ? { turnstileToken } : {}),
         }),
       });
 
@@ -72,11 +78,14 @@ export default function App() {
         let msg = "Analysis failed. Try again.";
         try {
           const data = await r.json();
-          msg = data.error || msg;
+          // Only text is shown: the firewall's own 429 has an object in "error" (#431).
+          if (typeof data.error === "string" && data.error) msg = data.error;
           if (data.demo) setDemoOnly(true);
+          if (data.botCheck) setBotRefused(true);
         } catch {
           // ignore
         }
+        if (r.status === 429) setLimitReached(true);
         setError(msg);
         setStep("input");
         return;
@@ -109,6 +118,7 @@ export default function App() {
                 finalResult = data.result;
               } else if (data.type === "error") {
                 streamError = data.error || "Analysis failed.";
+                if (data.limit) setLimitReached(true);
               }
             } catch {
               // ignore malformed event
@@ -190,14 +200,34 @@ export default function App() {
           </div>
         )}
 
-        {error && step === "input" && (
+        {error && step === "input" && limitReached && (
+          <div role="status" className="max-w-2xl mx-auto mb-4 text-sm text-sky-900 bg-sky-50 border border-sky-200 rounded-md p-3">
+            Today's free checks have run out. Want to keep going? Use your own AI subscription:{" "}
+            <a href="/skill" className="font-medium underline">download the skill here</a>. Or{" "}
+            <button type="button" onClick={() => startDemo(DEMOS.find((d) => d.id === "d3-deep-high-risk"))} className="font-medium underline">
+              see an example
+            </button>
+            .
+          </div>
+        )}
+
+        {error && step === "input" && botRefused && (
+          <div role="status" className="max-w-2xl mx-auto mb-4 text-sm text-sky-900 bg-sky-50 border border-sky-200 rounded-md p-3">
+            {error}{" "}
+            <button type="button" onClick={() => startDemo(DEMOS.find((d) => d.id === "d1-quick-legitimate"))} className="font-medium underline">
+              See an example
+            </button>
+          </div>
+        )}
+
+        {error && step === "input" && !limitReached && !botRefused && (
           <div className="max-w-2xl mx-auto mb-4 text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-md p-3">
             {error}
           </div>
         )}
 
         {step === "input" && <DemoPicker onPick={startDemo} highlight={demoOnly} />}
-        {step === "input" && <JobInput onSubmit={handleRun} draft={draft} onDraft={setDraft} />}
+        {step === "input" && <JobInput onSubmit={handleRun} draft={draft} onDraft={setDraft} onDeepExample={() => startDemo(DEMOS.find((d) => d.id === "d3-deep-high-risk"))} />}
         {step === "demo-intro" && demo && (
           <DemoIntro demo={demo} onContinue={() => playDemo(demo)} />
         )}
@@ -209,23 +239,24 @@ export default function App() {
         )}
       </main>
 
-      <footer className="text-center text-xs text-zinc-400 py-8 space-x-3">
-        <span>Phase 1 · Legitimacy Analyzer</span>
-        <span>·</span>
+      {/* Below sm the separators hide and the items wrap whole, so no line ends with a lone "·" (PR #46 notes 2, 6). */}
+      <footer className="flex flex-wrap justify-center gap-x-3 gap-y-1 px-6 text-xs text-zinc-400 py-8">
+        <span className="whitespace-nowrap">Phase 1 · Legitimacy Analyzer</span>
+        <span className="hidden sm:inline">·</span>
         <a
           href="/presentation/"
-          className="hover:text-zinc-900 underline"
+          className="whitespace-nowrap hover:text-zinc-900 underline"
           target="_blank"
           rel="noopener noreferrer"
         >
           Presentation
         </a>
-        <span>·</span>
-        <a href="/skill" className="hover:text-zinc-900 underline">
+        <span className="hidden sm:inline">·</span>
+        <a href="/skill" className="whitespace-nowrap hover:text-zinc-900 underline">
           Get the skill
         </a>
-        <span>·</span>
-        <span>v{APP_VERSION}</span>
+        <span className="hidden sm:inline">·</span>
+        <span className="whitespace-nowrap">v{APP_VERSION}</span>
       </footer>
     </div>
   );

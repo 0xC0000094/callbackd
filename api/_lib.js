@@ -131,3 +131,51 @@ export async function safeFetch(startUrl, opts = {}) {
   }
   throw new Error("too-many-redirects");
 }
+
+// --- Bot check: Cloudflare Turnstile ---------------------------------------
+//
+// The owner's decision (#324, #332): the page sends a Turnstile token, and the server checks it with Cloudflare's
+// siteverify before any model call. The answer must be a success for one of the widget's own hostnames. Without
+// TURNSTILE_SECRET_KEY (demo mode, local development), there is no check.
+
+export const TURNSTILE_HOSTNAMES = ["callbackd.jamesventura.dev", "callbackd.vercel.app"];
+export const BOT_CHECK_MESSAGE = "We could not confirm that this check comes from a person. Reload the page and try again, or see one of the examples.";
+const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+const visitorIp = (req) => String(req.headers?.["x-forwarded-for"] || "").split(",")[0].trim() || undefined;
+
+// On a Vercel deployment (VERCEL_ENV production or preview), a missing secret fails closed: no check, no model call
+// (#431). Only local development and tests (no VERCEL_ENV) run without the check.
+export const BOT_CHECK_MISSING_MESSAGE = "Live checks are off on this copy of the site, because its bot check is not set up. Try one of the examples.";
+export const botCheckMissing = (env = process.env) => !env.TURNSTILE_SECRET_KEY && ["production", "preview"].includes(env.VERCEL_ENV);
+
+export async function verifyTurnstile(req, env = process.env) {
+  if (!env.TURNSTILE_SECRET_KEY) return !botCheckMissing(env);
+  const token = req.body?.turnstileToken;
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  try {
+    const resp = await fetch(SITEVERIFY, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token, ...(visitorIp(req) ? { remoteip: visitorIp(req) } : {}) }),
+      signal: AbortSignal.timeout(10000),
+    });
+    const data = await resp.json();
+    return data?.success === true && TURNSTILE_HOSTNAMES.includes(data.hostname);
+  } catch {
+    return false;
+  }
+}
+
+// Answers 403 with the bot-check message when the token does not pass; the page shows it as a note.
+export async function assertHuman(req, res) {
+  if (botCheckMissing()) {
+    console.log(JSON.stringify({ event: "bot_check", outcome: "not_set_up" }));
+    res.status(503).json({ botCheck: true, error: BOT_CHECK_MISSING_MESSAGE });
+    return false;
+  }
+  if (await verifyTurnstile(req)) return true;
+  console.log(JSON.stringify({ event: "bot_check", outcome: "refused" }));
+  res.status(403).json({ botCheck: true, error: BOT_CHECK_MESSAGE });
+  return false;
+}

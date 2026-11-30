@@ -34,3 +34,28 @@ test("the build has the download page", () => {
   assert.match(config, /skill: new URL\("\.\/skill\.html"/);
   assert.equal(JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8")).cleanUrls, true);
 });
+
+test("each platform's install steps cite official help pages (#304)", () => {
+  const help = Object.fromEntries([...page.slice(page.indexOf("help: {"), page.indexOf("},", page.indexOf("help: {"))).matchAll(/(\w+): "([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  assert.ok(Object.keys(help).length >= 5);
+  for (const url of Object.values(help)) assert.match(url, /^https:\/\/(support\.claude\.com|code\.claude\.com)\//, url);
+  const sources = [...page.matchAll(/sources: \[([^\]]*)\]/g)].map((m) => [...m[1].matchAll(/"(\w+)"/g)].map((x) => x[1]));
+  assert.equal(sources.length, 3, "claude.ai, Cowork, and Claude Code");
+  for (const list of sources) {
+    assert.ok(list.length > 0);
+    for (const k of list) assert.ok(help[k], `source ${k} is a help link`);
+  }
+  for (const step of ["Code execution and file creation", "Allow network egress", "Upload a skill", "Web search", "/skills", "/reload-skills", "~/.claude/skills"]) {
+    assert.ok(page.includes(step), step);
+  }
+  assert.equal([...page.matchAll(/^\s+update: "/gm)].length, 3, "each platform says how to update");
+  // The owner's direction (#374): the skill is free; without skills, the prompt. Cowork gets one factual note,
+  // from the official page: "Cowork is available to paid Claude plans (Pro, Max, Ultra, Team, Enterprise) only."
+  assert.ok(page.includes("The callbackd skill is free to download. Can't use skills, or you use another AI assistant?"));
+  assert.equal(LINKS.otherModels, "#other-models");
+  assert.match(page, /<section id="other-models"/);
+  const cowork = page.slice(page.indexOf('id: "cowork"'), page.indexOf('id: "claude-code"'));
+  assert.match(cowork, /needs: "Cowork is available on paid Claude plans\./);
+  const claudeAi = page.slice(page.indexOf('id: "claude-ai"'), page.indexOf('id: "cowork"'));
+  assert.match(claudeAi, /needs: "",/, "no plan warning for claude.ai");
+});

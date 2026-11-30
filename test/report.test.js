@@ -13,17 +13,22 @@ const DIR = new URL("../src/demo/", import.meta.url);
 const demos = readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(new URL(f, DIR), "utf8"))).filter((d) => d.result);
 const render = (result) => ctx.renderReport(result, { date: "2026-11-29", checksRan: "Web search ran." }, REPORT_RUBRIC);
 
+// The report shows colors with the page's Tailwind classes (task #90), not inline hex, so the check is on the classes;
+// skill.test.js checks that those classes are the rubric's colors.
+const SOLID = { green: "bg-emerald-500", amber: "bg-amber-500", red: "bg-rose-500" };
+const EDGE = { green: "border-l-emerald-400", amber: "border-l-amber-400", red: "border-l-rose-400" };
+
 test("every saved result renders all nine categories, the verdict, and the rubric's colors", () => {
   for (const d of demos) {
     const html = render(d.result);
     for (const c of REPORT_RUBRIC.categories) assert.ok(html.includes(c.label), `${d.id}: ${c.label}`);
     const v = REPORT_RUBRIC.verdicts.find((x) => x.id === d.result.overall_verdict);
-    assert.ok(html.includes(v.label) && html.includes(REPORT_RUBRIC.colors[v.color]), `${d.id}: verdict`);
+    assert.ok(html.includes(v.label) && html.includes(`${SOLID[v.color]} text-3xl font-bold">${v.icon}`), `${d.id}: verdict`);
     for (const [id, c] of Object.entries(d.result.categories)) {
       const s = REPORT_RUBRIC.scores.find((x) => x.id === c.score);
-      assert.ok(html.includes(`background:${REPORT_RUBRIC.colors[s.color]}`), `${d.id}: ${id} color`);
+      assert.ok(html.includes(`id="cat-${id}" class="scroll-mt-4 bg-white border border-zinc-200 border-l-4 ${EDGE[s.color]}`), `${d.id}: ${id} color`);
     }
-    if (d.result.mode === "deep_research") assert.ok(html.includes("Checks") && html.includes("Checks that ran"), `${d.id}: checks`);
+    if (d.result.mode === "deep_research") assert.ok(html.includes("Proof of work") && html.includes("Checks that ran"), `${d.id}: checks`);
   }
 });
 
