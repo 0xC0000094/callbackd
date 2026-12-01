@@ -28,6 +28,21 @@ export const SKILL_LINK = "Download the skill here";
 
 const SITE = "https://callbackd.jamesventura.dev/";
 
+const DEEP_CARD =
+  "group flex flex-col items-start text-left p-4 rounded-lg border border-zinc-900 bg-zinc-900 text-white hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed transition relative";
+
+function DeepLabel({ text }) {
+  return (
+    <>
+      <div className="flex items-center gap-2 mb-1">
+        <span className="text-lg">🔍</span>
+        <span className="font-semibold">Deep Research</span>
+      </div>
+      <span className="text-xs text-zinc-300">{text}</span>
+    </>
+  );
+}
+
 export default function JobInput({ onSubmit, draft, onDraft, onDeepExample, onExample }) {
   const [url, setUrl] = useState(draft.url);
   const [text, setText] = useState(draft.text);
@@ -36,7 +51,6 @@ export default function JobInput({ onSubmit, draft, onDraft, onDeepExample, onEx
   const [handoffNotice, setHandoffNotice] = useState("");
   const [providers, setProviders] = useState([]);
   const [deepLive, setDeepLive] = useState(false);
-  const [deepNote, setDeepNote] = useState(false);
   const [botCheck, setBotCheck] = useState({ status: "checking" });
   const widget = useRef(null);
   const botCheckControl = useRef(null);
@@ -87,10 +101,6 @@ export default function JobInput({ onSubmit, draft, onDraft, onDeepExample, onEx
 
   async function handleRun(mode) {
     setScrapeError("");
-    if (mode === "deep" && !deepLive) {
-      setDeepNote(true);
-      return;
-    }
     if (!canSubmit || busy) return;
 
     if (hasText) {
@@ -258,40 +268,19 @@ export default function JobInput({ onSubmit, draft, onDraft, onDeepExample, onEx
           </span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => handleRun("deep")}
-          disabled={deepLive ? !canSubmit || busy : busy}
-          className="group flex flex-col items-start text-left p-4 rounded-lg border border-zinc-900 bg-zinc-900 text-white hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed transition relative"
-        >
-          <div className="absolute top-3 right-3 text-[10px] uppercase tracking-wide bg-white/15 px-2 py-0.5 rounded-full">
-            30–60s
-          </div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-lg">🔍</span>
-            <span className="font-semibold">Deep Research</span>
-          </div>
-          <span className="text-xs text-zinc-300">
-            {deepLive
-              ? "Verified — we look up the company and check their claims"
-              : "In your own AI subscription, with the skill"}
-          </span>
-        </button>
+        {deepLive ? (
+          <button type="button" onClick={() => handleRun("deep")} disabled={!canSubmit || busy} className={DEEP_CARD}>
+            <div className="absolute top-3 right-3 text-[10px] uppercase tracking-wide bg-white/15 px-2 py-0.5 rounded-full">
+              30–60s
+            </div>
+            <DeepLabel text="Verified — we look up the company and check their claims" />
+          </button>
+        ) : (
+          <a href="/skill" className={DEEP_CARD}>
+            <DeepLabel text="In your own AI subscription, with the skill" />
+          </a>
+        )}
       </div>
-
-      {deepNote && !deepLive && (
-        <div role="status" className="text-sm text-sky-900 bg-sky-50 border border-sky-200 rounded-md p-3">
-          <p>
-            {SKILL_OFFER}{" "}
-            <a href="/skill" className="font-medium underline">{SKILL_LINK}</a>
-            . Or{" "}
-            <button type="button" onClick={onDeepExample} className="font-medium underline">
-              see a Deep Research example
-            </button>
-            .
-          </p>
-        </div>
-      )}
 
       {providers.length > 0 && (
         <p className="text-xs text-zinc-500" data-testid="fine-print">
@@ -303,12 +292,14 @@ export default function JobInput({ onSubmit, draft, onDraft, onDeepExample, onEx
         <p className="text-center text-sm text-zinc-500">Reading the URL…</p>
       )}
 
-      {!deepNote && (
-        <p className="text-sm text-center text-zinc-600">
-          {SKILL_OFFER}{" "}
-          <a href="/skill" className="font-medium text-zinc-900 underline">{SKILL_LINK}</a>
-        </p>
-      )}
+      <p className="text-sm text-center text-zinc-600">
+        {SKILL_OFFER}{" "}
+        <a href="/skill" className="font-medium text-zinc-900 underline">{SKILL_LINK}</a>
+        {" · "}
+        <button type="button" onClick={onDeepExample} className="font-medium text-zinc-900 underline">
+          See a Deep Research example
+        </button>
+      </p>
 
       <p className="text-xs text-center text-zinc-400">
         Paste a URL, the posting text, or both. We'll auto-detect the company

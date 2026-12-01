@@ -6,6 +6,13 @@ Changelog 1.1.0 (https://keepachangelog.com/en/1.1.0/), and the versions follow 
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-01
+
+### Fixed
+
+- Fixed an issue where nothing seemed to happen when users selected Deep Research.
+- Fixed an issue where a pasted posting was lost when users went to another page and back.
+
 ## [0.5.0] - 2026-12-01
 
 ### Added

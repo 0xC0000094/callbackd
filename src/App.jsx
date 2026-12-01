@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import JobInput from "./components/JobInput.jsx";
 import LoadingState from "./components/LoadingState.jsx";
 import Results from "./components/Results.jsx";
@@ -12,6 +12,17 @@ const DEEP_REPLAY = ["reading", "researching", "verifying", "writing"];
 const REPLAY_STEP_MS = 700;
 const EMPTY_DRAFT = { url: "", text: "" };
 
+// The typed posting stays in this tab's storage, so it is still there on Back from another page, such as /skill.
+const DRAFT_KEY = "callbackd-draft";
+function storedDraft() {
+  try {
+    const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY));
+    return typeof d?.url === "string" && typeof d?.text === "string" ? d : EMPTY_DRAFT;
+  } catch {
+    return EMPTY_DRAFT;
+  }
+}
+
 export default function App() {
   const [step, setStep] = useState("input");
   const [job, setJob] = useState(null);
@@ -21,7 +32,11 @@ export default function App() {
   const [error, setError] = useState("");
   const [demo, setDemo] = useState(null);
   const [demoOnly, setDemoOnly] = useState(false);
-  const [draft, setDraft] = useState(EMPTY_DRAFT);
+  const [draft, setDraft] = useState(storedDraft);
+
+  useEffect(() => {
+    try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch { /* storage is off: the draft stays in memory */ }
+  }, [draft]);
   const [limitReached, setLimitReached] = useState(false);
   const [botRefused, setBotRefused] = useState(false);
   const run = useRef(0);
