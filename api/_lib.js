@@ -5,7 +5,6 @@ import { pinnedLookup, resolveSafe } from "../skill/callbackd/scripts/address-gu
 
 const ALLOWED_ORIGIN_PATTERNS = [
   /^https:\/\/callbackd\.jamesventura\.dev$/,
-  /^https:\/\/callbackd\.vercel\.app$/,
   /^https:\/\/callbackd-[a-z0-9-]+\.vercel\.app$/,
   /^https:\/\/[a-z0-9-]+-james-projects-32ca6c6d\.vercel\.app$/,
   /^http:\/\/localhost:\d+$/,
@@ -138,7 +137,9 @@ export async function safeFetch(startUrl, opts = {}) {
 // siteverify before any model call. The answer must be a success for one of the widget's own hostnames. Without
 // TURNSTILE_SECRET_KEY (demo mode, local development), there is no check.
 
-export const TURNSTILE_HOSTNAMES = ["callbackd.jamesventura.dev", "callbackd.vercel.app"];
+export const TURNSTILE_HOSTNAMES = ["callbackd.jamesventura.dev"];
+// The page's widget gives its tokens this action (BOT_CHECK_ACTION in src/turnstile.js); a test keeps the two equal.
+export const TURNSTILE_ACTION = "quick_check";
 export const BOT_CHECK_MESSAGE = "We could not confirm that this check comes from a person. Reload the page and try again, or see one of the examples.";
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
@@ -156,12 +157,13 @@ export async function verifyTurnstile(req, env = process.env) {
   try {
     const resp = await fetch(SITEVERIFY, {
       method: "POST",
+      redirect: "error", // the body holds the secret
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token, ...(visitorIp(req) ? { remoteip: visitorIp(req) } : {}) }),
       signal: AbortSignal.timeout(10000),
     });
     const data = await resp.json();
-    return data?.success === true && TURNSTILE_HOSTNAMES.includes(data.hostname);
+    return data?.success === true && TURNSTILE_HOSTNAMES.includes(data.hostname) && data.action === TURNSTILE_ACTION;
   } catch {
     return false;
   }

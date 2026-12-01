@@ -4,5 +4,19 @@
       "maxDuration": 180
     }
   },
-  "cleanUrls": true
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/callbackd-prompt.md",
+      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "callbackd\\.vercel\\.app" }],
+      "destination": "https://callbackd.jamesventura.dev/$1",
+      "permanent": true
+    }
+  ]
 }

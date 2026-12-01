@@ -50,9 +50,12 @@ test("without TURNSTILE_SECRET_KEY there is no check (local development and demo
 test("a request with no token, a failed token, or a token for another hostname makes no model call", async () => {
   Object.assign(process.env, { TURNSTILE_SECRET_KEY: "test-secret", GROQ_API_KEY: "test-groq", CALLBACKD_PROVIDERS: "groq" });
   for (const [label, body, verdict] of [
-    ["no token", { jobDescription: POSTING, provider: "groq" }, { success: true, hostname: "callbackd.jamesventura.dev" }],
+    ["no token", { jobDescription: POSTING, provider: "groq" }, { success: true, hostname: "callbackd.jamesventura.dev", action: "quick_check" }],
     ["failed", { jobDescription: POSTING, provider: "groq", turnstileToken: "t" }, { success: false, "error-codes": ["invalid-input-response"] }],
-    ["other host", { jobDescription: POSTING, provider: "groq", turnstileToken: "t" }, { success: true, hostname: "evil.example" }],
+    ["other host", { jobDescription: POSTING, provider: "groq", turnstileToken: "t" }, { success: true, hostname: "evil.example", action: "quick_check" }],
+    ["retired host", { jobDescription: POSTING, provider: "groq", turnstileToken: "t" }, { success: true, hostname: "callbackd.vercel.app", action: "quick_check" }],
+    ["other action", { jobDescription: POSTING, provider: "groq", turnstileToken: "t" }, { success: true, hostname: "callbackd.jamesventura.dev", action: "login" }],
+    ["no action", { jobDescription: POSTING, provider: "groq", turnstileToken: "t" }, { success: true, hostname: "callbackd.jamesventura.dev" }],
   ]) {
     const calls = network(verdict);
     const res = fakeRes();
@@ -65,12 +68,30 @@ test("a request with no token, a failed token, or a token for another hostname m
 
 test("a passing token is checked with the secret and the visitor's IP, then the check runs", async () => {
   Object.assign(process.env, { TURNSTILE_SECRET_KEY: "test-secret", GROQ_API_KEY: "test-groq", CALLBACKD_PROVIDERS: "groq" });
-  const calls = network({ success: true, hostname: "callbackd.jamesventura.dev" });
+  const calls = network({ success: true, hostname: "callbackd.jamesventura.dev", action: "quick_check" });
   const res = fakeRes();
   await quickcheck(req({ jobDescription: POSTING, provider: "groq", turnstileToken: "good-token" }), res);
   assert.deepEqual(calls.siteverify, [{ secret: "test-secret", response: "good-token", remoteip: "203.0.113.7" }]);
   assert.equal(calls.model, 1);
   assert.ok(res.events.some((e) => e.type === "result"));
+});
+
+test("a redirect by siteverify is refused: the secret reaches no other host, and no model is called", async () => {
+  const { createServer } = await import("node:http");
+  const listen = (onRequest) => new Promise((done) => { const s = createServer(onRequest); s.listen(0, "127.0.0.1", () => done({ s, base: `http://127.0.0.1:${s.address().port}/` })); });
+  Object.assign(process.env, { TURNSTILE_SECRET_KEY: "test-secret", GROQ_API_KEY: "test-groq", CALLBACKD_PROVIDERS: "groq" });
+  let first = 0, second = 0, model = 0;
+  const other = await listen((req, res) => { second++; res.end(JSON.stringify({ success: true, hostname: "callbackd.jamesventura.dev", action: "quick_check" })); });
+  const verify = await listen((req, res) => { first++; res.writeHead(307, { location: other.base }); res.end(); });
+  globalThis.fetch = (url, init) => (String(url).includes("siteverify") ? realFetch(verify.base, init) : (model++, Promise.reject(new Error("model call"))));
+  try {
+    const res = fakeRes();
+    await quickcheck(req({ jobDescription: POSTING, turnstileToken: "t" }), res);
+    assert.equal(res.statusCode, 403);
+    assert.deepEqual([first, second, model], [1, 0, 0]);
+  } finally {
+    for (const x of [other, verify]) { x.s.closeAllConnections(); x.s.close(); }
+  }
 });
 
 test("the paid path checks the token too, before any model call", async () => {
@@ -85,7 +106,7 @@ test("the paid path checks the token too, before any model call", async () => {
 test("Deep Research checks the token before any model call", async () => {
   const deepresearch = (await import("../api/deepresearch.js")).default;
   Object.assign(process.env, { TURNSTILE_SECRET_KEY: "test-secret", ANTHROPIC_API_KEY: "test-anthropic" });
-  for (const verdict of [{ success: false }, { success: true, hostname: "evil.example" }]) {
+  for (const verdict of [{ success: false }, { success: true, hostname: "evil.example", action: "quick_check" }, { success: true, hostname: "callbackd.jamesventura.dev", action: "login" }, { success: true, hostname: "callbackd.jamesventura.dev" }]) {
     const calls = network(verdict);
     const res = fakeRes();
     await deepresearch(req({ jobDescription: POSTING, turnstileToken: "t" }), res);

@@ -1,3 +1,4 @@
+import CopyPrompt from "./components/CopyPrompt.jsx";
 import { APP_VERSION } from "./version.js";
 
 export const LINKS = {
@@ -147,13 +148,11 @@ export default function SkillPage() {
           <section id="other-models" className="rounded-2xl border border-zinc-200 bg-white p-6 mt-6">
             <h2 className="text-lg font-semibold text-zinc-900 mb-2">Other models</h2>
             <p className="text-sm text-zinc-800 mb-3">
-              Can't use skills, or you use another AI assistant, such as ChatGPT or Gemini? Use the same Deep Research
-              check as one prompt. Turn on web search, paste the prompt into a new chat, and add the job posting where
-              the prompt says.
+              Can't use skills, or you use another AI assistant, such as ChatGPT or Gemini? Copy the same Deep Research
+              check as one prompt. Turn on web search, paste it into a new chat, and add the job posting where the
+              prompt says.
             </p>
-            <a href={LINKS.prompt} download className="inline-block rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-medium text-zinc-900 hover:border-zinc-900">
-              Download the prompt (callbackd-prompt.md)
-            </a>
+            <CopyPrompt url={LINKS.prompt} />
           </section>
         </div>
       </main>

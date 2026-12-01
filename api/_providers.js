@@ -23,7 +23,8 @@ export const CALL_TIMEOUT_MS = 55000;
 async function post(endpoint, init, timeoutMs = CALL_TIMEOUT_MS) {
   let resp;
   try {
-    resp = await fetch(endpoint, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+    // A redirect is an error: fetch drops only Authorization on another host, so Gemini's x-goog-api-key would go along.
+    resp = await fetch(endpoint, { ...init, redirect: "error", signal: AbortSignal.timeout(timeoutMs) });
   } catch (e) {
     throw new ProviderError(0, e?.name === "TimeoutError" ? "timeout" : "network");
   }

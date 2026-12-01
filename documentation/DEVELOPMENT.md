@@ -133,12 +133,11 @@ Five independent layers protect the public API endpoints.
 2. **Vercel Bot Protection.** Platform-level JavaScript challenge that blocks scripted clients (curl, basic bots) before they reach function code.
 3. **Origin allowlist** in `api/_lib.js`. Requests whose `Origin` or `Referer` header does not match the deployed domain pattern get a 403. Allowed patterns:
    * `https://callbackd.jamesventura.dev` (the site's domain)
-   * `https://callbackd.vercel.app` (the earlier address, still served)
    * `https://callbackd-{hash}.vercel.app` (preview deployments)
    * `https://{name}-james-projects-32ca6c6d.vercel.app` (any project deployment)
    * `http://localhost:{port}` and `http://127.0.0.1:{port}` (development)
 4. **Vercel WAF rate limit** on `/api/quickcheck`: one rule (the Hobby limit), configured in the Vercel Firewall dashboard. A limited request gets 429, and the page shows the run-out note.
-5. **Cloudflare Turnstile.** The server checks the page's token with Cloudflare's siteverify before any model call (`assertHuman` in `api/_lib.js`). It needs `VITE_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`. Without the secret, there is no check.
+5. **Cloudflare Turnstile.** The server checks the page's token with Cloudflare's siteverify before any model call (`assertHuman` in `api/_lib.js`): a success, for one of the widget's hostnames, with the action `quick_check`. It needs `VITE_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`. Without the secret, there is no check.
 
 ## Prompt injection hardening
 

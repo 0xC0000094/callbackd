@@ -227,7 +227,7 @@ export default function App() {
         )}
 
         {step === "input" && <DemoPicker onPick={startDemo} highlight={demoOnly} />}
-        {step === "input" && <JobInput onSubmit={handleRun} draft={draft} onDraft={setDraft} onDeepExample={() => startDemo(DEMOS.find((d) => d.id === "d3-deep-high-risk"))} />}
+        {step === "input" && <JobInput onSubmit={handleRun} draft={draft} onDraft={setDraft} onDeepExample={() => startDemo(DEMOS.find((d) => d.id === "d3-deep-high-risk"))} onExample={() => startDemo(DEMOS.find((d) => d.id === "d1-quick-legitimate"))} />}
         {step === "demo-intro" && demo && (
           <DemoIntro demo={demo} onContinue={() => playDemo(demo)} />
         )}

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -140,7 +140,23 @@ test("the Other models prompt is generated from the rubric and the website's Dee
   for (const v of VERDICTS) assert.ok(onDisk.includes(`\`${v.id}\``), v.id);
   const page = readFileSync(new URL("../src/SkillPage.jsx", import.meta.url), "utf8");
   assert.match(page, /prompt: "\/callbackd-prompt\.md"/);
-  assert.match(page, /<a href=\{LINKS\.prompt\} download/);
+  assert.match(page, /<CopyPrompt url=\{LINKS\.prompt\} \/>/);
+  const copy = readFileSync(new URL("../src/components/CopyPrompt.jsx", import.meta.url), "utf8");
+  assert.match(copy, /href=\{url\} download/);
+  assert.ok(!copy.includes("SYSTEM_PROMPT") && copy.length < 8000, "the page fetches the prompt; it has no copy of its text");
+});
+
+test("Open in Claude names the public prompt at this version's tag, and holds nothing of the visitor (#486)", async () => {
+  const { claudeLink, promptSource } = await import("../src/claudeLink.js");
+  const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.equal(promptSource(version), `https://raw.githubusercontent.com/0xC0000094/callbackd/v${version}/public/callbackd-prompt.md`);
+  assert.ok(existsSync(new URL("../public/callbackd-prompt.md", import.meta.url)), "the public repository is app/, so the file is at public/");
+  const link = new URL(claudeLink(version));
+  assert.equal(link.origin + link.pathname, "https://claude.ai/new");
+  assert.deepEqual([...link.searchParams.keys()], ["q"]);
+  assert.equal(link.searchParams.get("q"), `Read ${promptSource(version)} and run its callbackd Deep Research check, with web search, on this job posting:\n\n[Paste the job posting here]`);
+  assert.equal(link.hash, "");
+  assert.match(readFileSync(new URL("../vite.config.js", import.meta.url), "utf8"), /__APP_VERSION__/);
 });
 
 test("SKILL.md: in Claude Code the report is always saved with its path; without a file it says so and gives the HTML (#426)", () => {

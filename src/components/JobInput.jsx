@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { TURNSTILE_SITE_KEY, mountTurnstile } from "../turnstile.js";
+import { HOSTNAME_NOT_ALLOWED, TURNSTILE_SITE_KEY, botCheckProblem, startBotCheck } from "../turnstile.js";
 import { finePrint } from "../finePrint.js";
 
 function readHandoffFromHash() {
@@ -26,7 +26,9 @@ function readHandoffFromHash() {
 export const SKILL_OFFER = "Use your own AI subscription?";
 export const SKILL_LINK = "Download the skill here";
 
-export default function JobInput({ onSubmit, draft, onDraft, onDeepExample }) {
+const SITE = "https://callbackd.jamesventura.dev/";
+
+export default function JobInput({ onSubmit, draft, onDraft, onDeepExample, onExample }) {
   const [url, setUrl] = useState(draft.url);
   const [text, setText] = useState(draft.text);
   const [busy, setBusy] = useState(false);
@@ -35,17 +37,15 @@ export default function JobInput({ onSubmit, draft, onDraft, onDeepExample }) {
   const [providers, setProviders] = useState([]);
   const [deepLive, setDeepLive] = useState(false);
   const [deepNote, setDeepNote] = useState(false);
-  const [humanToken, setHumanToken] = useState("");
+  const [botCheck, setBotCheck] = useState({ status: "checking" });
   const widget = useRef(null);
-  const resetWidget = useRef(() => {});
+  const botCheckControl = useRef(null);
 
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY || !widget.current) return;
-    let cancelled = false;
-    mountTurnstile(widget.current, (t) => { if (!cancelled) setHumanToken(t); })
-      .then((reset) => { resetWidget.current = reset; })
-      .catch(() => {});
-    return () => { cancelled = true; };
+    const control = startBotCheck({ el: widget.current, siteKey: TURNSTILE_SITE_KEY, onState: setBotCheck });
+    botCheckControl.current = control;
+    return () => control.stop();
   }, []);
 
   useEffect(() => {
@@ -82,6 +82,7 @@ export default function JobInput({ onSubmit, draft, onDraft, onDeepExample }) {
 
   const hasUrl = url.trim().length > 0;
   const hasText = text.trim().length >= 100;
+  const humanToken = botCheck.status === "passed" ? botCheck.token : "";
   const canSubmit = (hasUrl || hasText) && (!TURNSTILE_SITE_KEY || Boolean(humanToken));
 
   async function handleRun(mode) {
@@ -104,7 +105,7 @@ export default function JobInput({ onSubmit, draft, onDraft, onDeepExample }) {
         undefined,
         humanToken,
       );
-      resetWidget.current();
+      botCheckControl.current?.retry();
       return;
     }
 
@@ -128,7 +129,7 @@ export default function JobInput({ onSubmit, draft, onDraft, onDeepExample }) {
           undefined,
           humanToken,
         );
-        resetWidget.current();
+        botCheckControl.current?.retry();
       } else {
         setScrapeError(
           data.reason ||
@@ -209,6 +210,37 @@ export default function JobInput({ onSubmit, draft, onDraft, onDeepExample }) {
 
 
       {TURNSTILE_SITE_KEY && <div ref={widget} className="flex justify-center" />}
+
+      {TURNSTILE_SITE_KEY && botCheck.status === "waiting" && (
+        <p role="status" className="text-sm text-center text-zinc-600">
+          Tick the box above to enable Quick Check.
+        </p>
+      )}
+
+      {TURNSTILE_SITE_KEY && botCheck.status === "failed" && (
+        <div role="status" className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-md p-3 space-y-2">
+          <p>
+            {botCheckProblem(botCheck)} Quick Check stays off until the bot check passes.{" "}
+            {botCheck.code === HOSTNAME_NOT_ALLOWED && window.location.hostname !== new URL(SITE).hostname && (
+              <>
+                Open <a href={SITE} className="font-medium underline">callbackd.jamesventura.dev</a> instead.{" "}
+              </>
+            )}
+            <button type="button" onClick={() => botCheckControl.current?.retry()} className="font-medium underline">
+              Try again
+            </button>
+          </p>
+          <p>
+            Or{" "}
+            <button type="button" onClick={onExample} className="font-medium underline">
+              see an example
+            </button>
+            , or use your own AI subscription:{" "}
+            <a href="/skill" className="font-medium underline">download the skill here</a>.
+          </p>
+          {botCheck.code && <p className="text-xs">Error code: {botCheck.code}</p>}
+        </div>
+      )}
 
       <div className="grid sm:grid-cols-2 gap-3">
         <button

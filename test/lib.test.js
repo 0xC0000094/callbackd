@@ -54,7 +54,7 @@ test("untrusted text cannot spoof the posting delimiter and is capped", () => {
 
 test("assertAllowedOrigin accepts the site and rejects other origins", () => {
   const ok = fakeRes();
-  assert.equal(server.assertAllowedOrigin({ headers: { origin: "https://callbackd.vercel.app" } }, ok), true);
+  assert.equal(server.assertAllowedOrigin({ headers: { origin: "https://callbackd.jamesventura.dev" } }, ok), true);
   assert.equal(ok.statusCode, null);
 
   const viaReferer = fakeRes();
@@ -65,12 +65,12 @@ test("assertAllowedOrigin accepts the site and rejects other origins", () => {
   assert.equal(bad.statusCode, 403);
 });
 
-test("the API accepts the site's domain and its earlier address, and refuses look-alikes", () => {
+test("the API accepts the site's domain and refuses its retired address and look-alikes", () => {
   const allowed = (origin, referer) => server.assertAllowedOrigin({ headers: { ...(origin ? { origin } : {}), ...(referer ? { referer } : {}) } }, fakeRes());
   assert.equal(allowed("https://callbackd.jamesventura.dev"), true);
   assert.equal(allowed(undefined, "https://callbackd.jamesventura.dev/skill"), true);
-  assert.equal(allowed("https://callbackd.vercel.app"), true);
   for (const origin of [
+    "https://callbackd.vercel.app",
     "http://callbackd.jamesventura.dev",
     "https://callbackd.jamesventura.dev.evil.example",
     "https://evil.callbackd.jamesventura.dev",

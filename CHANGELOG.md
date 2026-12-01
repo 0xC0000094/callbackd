@@ -6,6 +6,25 @@ Changelog 1.1.0 (https://keepachangelog.com/en/1.1.0/), and the versions follow 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-01
+
+### Added
+
+- Introduced a Copy for LLM button that allows users to copy the Deep Research prompt into any AI assistant with one click, or open it in Claude.
+
+### Changed
+
+- Changed the site's address to callbackd.jamesventura.dev; the old address callbackd.vercel.app now redirects there.
+
+### Fixed
+
+- Fixed an issue where Quick Check stayed unavailable with no explanation when the bot check failed or did not load.
+
+### Security
+
+- Fixed a vulnerability that could send an API key to another address when a free model provider redirected a request.
+- Fixed a vulnerability that could send the bot check's secret to another address when Cloudflare redirected a request.
+
 ## [0.4.0] - 2026-11-30
 
 ### Added
